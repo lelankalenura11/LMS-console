@@ -1,0 +1,6 @@
+STU,alice,pass123,Alice Johnson,STU-1,2024
+STU,bob,pass456,Bob Smith,STU-2,2023
+STU,carol,pass789,Carol Davis,STU-3,2024
+LECT,dave,lect123,Dr. Dave Wilson,LECT-1
+LECT,eve,lect456,Dr. Eve Brown,LECT-2
+ADMIN,admin,admin123

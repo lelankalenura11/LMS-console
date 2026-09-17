@@ -1,0 +1,4 @@
+COURSE,LECT,CS101,Intro to Programming,3,30,LECT-1
+COURSE,LAB,CS101L,Programming Lab,1,15,LECT-1
+COURSE,PROJ,CS201,Software Engineering Project,4,20,LECT-2
+COURSE,LECT,MATH201,Linear Algebra,3,40,LECT-2

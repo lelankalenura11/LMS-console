@@ -1,0 +1,46 @@
+
+# Consider dependencies only in project.
+set(CMAKE_DEPENDS_IN_PROJECT_ONLY OFF)
+
+# The set of languages for which implicit dependencies are needed:
+set(CMAKE_DEPENDS_LANGUAGES
+  )
+
+# The set of dependency files which are needed:
+set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/administrator.cpp" "CMakeFiles/lms.dir/src/administrator.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/administrator.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/attendance_record.cpp" "CMakeFiles/lms.dir/src/attendance_record.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/attendance_record.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/attendance_register.cpp" "CMakeFiles/lms.dir/src/attendance_register.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/attendance_register.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/attendance_session.cpp" "CMakeFiles/lms.dir/src/attendance_session.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/attendance_session.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/capacity_utilization_report.cpp" "CMakeFiles/lms.dir/src/capacity_utilization_report.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/capacity_utilization_report.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/correction_entry.cpp" "CMakeFiles/lms.dir/src/correction_entry.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/correction_entry.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/course.cpp" "CMakeFiles/lms.dir/src/course.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/course.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/defaulters_report.cpp" "CMakeFiles/lms.dir/src/defaulters_report.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/defaulters_report.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/domain_exception.cpp" "CMakeFiles/lms.dir/src/domain_exception.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/domain_exception.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/eligibility_report.cpp" "CMakeFiles/lms.dir/src/eligibility_report.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/eligibility_report.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/enrollment_engine.cpp" "CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/file_replay_capture.cpp" "CMakeFiles/lms.dir/src/file_replay_capture.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/file_replay_capture.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/lecture_schedule_report.cpp" "CMakeFiles/lms.dir/src/lecture_schedule_report.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/lecture_schedule_report.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/lecturer.cpp" "CMakeFiles/lms.dir/src/lecturer.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/lecturer.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/lecturer_course_report.cpp" "CMakeFiles/lms.dir/src/lecturer_course_report.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/lecturer_course_report.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/lecturer_workload_report.cpp" "CMakeFiles/lms.dir/src/lecturer_workload_report.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/lecturer_workload_report.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/lms.cpp" "CMakeFiles/lms.dir/src/lms.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/lms.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/main.cpp" "CMakeFiles/lms.dir/src/main.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/main.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/qr_token_capture.cpp" "CMakeFiles/lms.dir/src/qr_token_capture.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/qr_token_capture.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/student.cpp" "CMakeFiles/lms.dir/src/student.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/student.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/student_attendance_report.cpp" "CMakeFiles/lms.dir/src/student_attendance_report.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/student_attendance_report.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/timetable.cpp" "CMakeFiles/lms.dir/src/timetable.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/timetable.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/user.cpp" "CMakeFiles/lms.dir/src/user.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/user.cpp.obj.d"
+  "C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/lms/src/user_authentication_engine.cpp" "CMakeFiles/lms.dir/src/user_authentication_engine.cpp.obj" "gcc" "CMakeFiles/lms.dir/src/user_authentication_engine.cpp.obj.d"
+  )
+
+# Targets to which this target links which contain Fortran sources.
+set(CMAKE_Fortran_TARGET_LINKED_INFO_FILES
+  )
+
+# Targets to which this target links which contain Fortran sources.
+set(CMAKE_Fortran_TARGET_FORWARD_LINKED_INFO_FILES
+  )
+
+# Fortran module output directory.
+set(CMAKE_Fortran_TARGET_MODULE_DIR "")
