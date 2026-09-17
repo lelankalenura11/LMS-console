@@ -24,7 +24,50 @@ using namespace std;
 
 static void printMenu() {
     cout << "\n=== LMS Main Menu ===\n";
-    cout << "1. Login\n2. Exit\nChoice: ";
+    cout << "1. Login as Admin\n2. Login as Student\n3. Login as Lecturer\n4. Exit\nChoice: ";
+}
+
+// Admin credentials (hardcoded as required)
+static const string ADMIN_USERNAME = "aeonix";
+static const string ADMIN_PASSWORD = "pass123";
+
+// Register a new student or lecturer, then authenticate and return the User*.
+// Returns nullptr if registration or login fails.
+static User* registerAndLogin(LMS& lms, bool asStudent) {
+    string name, username, password;
+    int year = 0;
+
+    cout << "\n--- Registration ---\n";
+    cout << "Name: ";
+    getline(cin, name);
+    cout << "Username: ";
+    getline(cin, username);
+    cout << "Password: ";
+    getline(cin, password);
+
+    if (username.empty() || password.empty() || name.empty()) {
+        cout << "All fields are required.\n";
+        return nullptr;
+    }
+    if (lms.authEngine.findUser(username)) {
+        cout << "Username already exists.\n";
+        return nullptr;
+    }
+
+    User* user = nullptr;
+    if (asStudent) {
+        cout << "Year (1-4): ";
+        cin >> year;
+        cin.ignore();
+        user = new Student(name, username, password, year);
+    } else {
+        user = new Lecturer(name, username, password);
+    }
+
+    lms.users.save(user);
+    lms.authEngine.registerUser(user);
+    cout << "Registration successful. Logged in as " << username << "\n";
+    return user;
 }
 
 static void studentMenu(LMS& lms, Student* student) {
@@ -216,31 +259,42 @@ int main() {
 
     string username, password;
     int mainChoice = 0;
-    while (mainChoice != 2) {
+    while (mainChoice != 4) {
         printMenu();
         cin >> mainChoice;
         cin.ignore();
 
         if (mainChoice == 1) {
+            // Admin login with hardcoded credentials
             cout << "Username: ";
             getline(cin, username);
             cout << "Password: ";
             getline(cin, password);
 
-            User* user = lms.authEngine.authenticate(username, password);
-            if (!user) {
-                cout << "Authentication failed.\n";
-                continue;
-            }
-
-            if (auto* s = dynamic_cast<Student*>(user)) {
-                studentMenu(lms, s);
-            } else if (auto* l = dynamic_cast<Lecturer*>(user)) {
-                lecturerMenu(lms, l);
-            } else if (auto* a = dynamic_cast<Administrator*>(user)) {
-                adminMenu(lms, a);
+            if (username == ADMIN_USERNAME && password == ADMIN_PASSWORD) {
+                Administrator* admin = dynamic_cast<Administrator*>(lms.authEngine.findUser(username));
+                if (!admin) {
+                    admin = new Administrator(ADMIN_USERNAME, ADMIN_PASSWORD);
+                    lms.users.save(admin);
+                    lms.authEngine.registerUser(admin);
+                }
+                adminMenu(lms, admin);
+            } else {
+                cout << "Invalid admin credentials.\n";
             }
         } else if (mainChoice == 2) {
+            // Student: register first, then login
+            User* user = registerAndLogin(lms, true);
+            if (auto* s = dynamic_cast<Student*>(user)) {
+                studentMenu(lms, s);
+            }
+        } else if (mainChoice == 3) {
+            // Lecturer: register first, then login
+            User* user = registerAndLogin(lms, false);
+            if (auto* l = dynamic_cast<Lecturer*>(user)) {
+                lecturerMenu(lms, l);
+            }
+        } else if (mainChoice == 4) {
             cout << "Goodbye.\n";
         } else {
             cout << "Invalid choice.\n";
