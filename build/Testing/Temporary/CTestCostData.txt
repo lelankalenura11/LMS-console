@@ -1,0 +1,3 @@
+lms_smoke_test 0 0
+---
+lms_smoke_test
