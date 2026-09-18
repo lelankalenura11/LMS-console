@@ -1,6 +1,6 @@
 CMakeFiles/lms.dir/src/attendance_register.cpp.obj: \
- C:\Users\ADmin\Documents\University\Lectures\3rd\ sem\Object\ oriented\ programming\Assignments\Project\ 2\lms\src\attendance_register.cpp \
- C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/lms/include/lms/attendance_register.hpp \
+ C:\Users\ADmin\Documents\University\Lectures\3rd\ sem\Object\ oriented\ programming\Assignments\Project\ 2\My\ implement\LMS-console\src\attendance_register.cpp \
+ C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/attendance_register.hpp \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/string \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/requires_hosted.h \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/c++config.h \
@@ -150,10 +150,10 @@ CMakeFiles/lms.dir/src/attendance_register.cpp.obj: \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/backward/auto_ptr.h \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/glue_memory_defs.h \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/execution_defs.h \
- C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/lms/include/lms/attendance_session.hpp \
- C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/lms/include/lms/attendance_capture.hpp \
- C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/lms/include/lms/attendance_record.hpp \
- C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/lms/include/lms/correction_entry.hpp \
+ C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/attendance_session.hpp \
+ C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/attendance_capture.hpp \
+ C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/attendance_record.hpp \
+ C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/correction_entry.hpp \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/iostream \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ostream \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/ostream.h \

@@ -56,23 +56,13 @@ RM = "C:\Program Files\CMake\bin\cmake.exe" -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\lms"
+CMAKE_SOURCE_DIR = "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\My implement\LMS-console"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\lms\build"
+CMAKE_BINARY_DIR = "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\My implement\LMS-console\build"
 
 #=============================================================================
 # Targets provided globally by CMake.
-
-# Special rule for the target test
-test:
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --cyan "Running tests..."
-	"C:\Program Files\CMake\bin\ctest.exe" $(ARGS)
-.PHONY : test
-
-# Special rule for the target test
-test/fast: test
-.PHONY : test/fast
 
 # Special rule for the target edit_cache
 edit_cache:
@@ -96,9 +86,9 @@ rebuild_cache/fast: rebuild_cache
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\lms\build\CMakeFiles" "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\lms\build\\CMakeFiles\progress.marks"
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\My implement\LMS-console\build\CMakeFiles" "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\My implement\LMS-console\build\\CMakeFiles\progress.marks"
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\lms\build\CMakeFiles" 0
+	$(CMAKE_COMMAND) -E cmake_progress_start "C:\Users\ADmin\Documents\University\Lectures\3rd sem\Object oriented programming\Assignments\Project 2\My implement\LMS-console\build\CMakeFiles" 0
 .PHONY : all
 
 # The main clean target
@@ -138,26 +128,12 @@ lms/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/build
 .PHONY : lms/fast
 
-#=============================================================================
-# Target rules for targets named lms_test
-
-# Build rule for target.
-lms_test: cmake_check_build_system
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 lms_test
-.PHONY : lms_test
-
-# fast build rule for target.
-lms_test/fast:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/build
-.PHONY : lms_test/fast
-
 src/administrator.obj: src/administrator.cpp.obj
 .PHONY : src/administrator.obj
 
 # target to build an object file
 src/administrator.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/administrator.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/administrator.cpp.obj
 .PHONY : src/administrator.cpp.obj
 
 src/administrator.i: src/administrator.cpp.i
@@ -166,7 +142,6 @@ src/administrator.i: src/administrator.cpp.i
 # target to preprocess a source file
 src/administrator.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/administrator.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/administrator.cpp.i
 .PHONY : src/administrator.cpp.i
 
 src/administrator.s: src/administrator.cpp.s
@@ -175,7 +150,6 @@ src/administrator.s: src/administrator.cpp.s
 # target to generate assembly for a file
 src/administrator.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/administrator.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/administrator.cpp.s
 .PHONY : src/administrator.cpp.s
 
 src/attendance_record.obj: src/attendance_record.cpp.obj
@@ -184,7 +158,6 @@ src/attendance_record.obj: src/attendance_record.cpp.obj
 # target to build an object file
 src/attendance_record.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_record.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_record.cpp.obj
 .PHONY : src/attendance_record.cpp.obj
 
 src/attendance_record.i: src/attendance_record.cpp.i
@@ -193,7 +166,6 @@ src/attendance_record.i: src/attendance_record.cpp.i
 # target to preprocess a source file
 src/attendance_record.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_record.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_record.cpp.i
 .PHONY : src/attendance_record.cpp.i
 
 src/attendance_record.s: src/attendance_record.cpp.s
@@ -202,7 +174,6 @@ src/attendance_record.s: src/attendance_record.cpp.s
 # target to generate assembly for a file
 src/attendance_record.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_record.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_record.cpp.s
 .PHONY : src/attendance_record.cpp.s
 
 src/attendance_register.obj: src/attendance_register.cpp.obj
@@ -211,7 +182,6 @@ src/attendance_register.obj: src/attendance_register.cpp.obj
 # target to build an object file
 src/attendance_register.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_register.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_register.cpp.obj
 .PHONY : src/attendance_register.cpp.obj
 
 src/attendance_register.i: src/attendance_register.cpp.i
@@ -220,7 +190,6 @@ src/attendance_register.i: src/attendance_register.cpp.i
 # target to preprocess a source file
 src/attendance_register.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_register.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_register.cpp.i
 .PHONY : src/attendance_register.cpp.i
 
 src/attendance_register.s: src/attendance_register.cpp.s
@@ -229,7 +198,6 @@ src/attendance_register.s: src/attendance_register.cpp.s
 # target to generate assembly for a file
 src/attendance_register.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_register.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_register.cpp.s
 .PHONY : src/attendance_register.cpp.s
 
 src/attendance_session.obj: src/attendance_session.cpp.obj
@@ -238,7 +206,6 @@ src/attendance_session.obj: src/attendance_session.cpp.obj
 # target to build an object file
 src/attendance_session.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_session.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_session.cpp.obj
 .PHONY : src/attendance_session.cpp.obj
 
 src/attendance_session.i: src/attendance_session.cpp.i
@@ -247,7 +214,6 @@ src/attendance_session.i: src/attendance_session.cpp.i
 # target to preprocess a source file
 src/attendance_session.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_session.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_session.cpp.i
 .PHONY : src/attendance_session.cpp.i
 
 src/attendance_session.s: src/attendance_session.cpp.s
@@ -256,7 +222,6 @@ src/attendance_session.s: src/attendance_session.cpp.s
 # target to generate assembly for a file
 src/attendance_session.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/attendance_session.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/attendance_session.cpp.s
 .PHONY : src/attendance_session.cpp.s
 
 src/capacity_utilization_report.obj: src/capacity_utilization_report.cpp.obj
@@ -265,7 +230,6 @@ src/capacity_utilization_report.obj: src/capacity_utilization_report.cpp.obj
 # target to build an object file
 src/capacity_utilization_report.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/capacity_utilization_report.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/capacity_utilization_report.cpp.obj
 .PHONY : src/capacity_utilization_report.cpp.obj
 
 src/capacity_utilization_report.i: src/capacity_utilization_report.cpp.i
@@ -274,7 +238,6 @@ src/capacity_utilization_report.i: src/capacity_utilization_report.cpp.i
 # target to preprocess a source file
 src/capacity_utilization_report.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/capacity_utilization_report.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/capacity_utilization_report.cpp.i
 .PHONY : src/capacity_utilization_report.cpp.i
 
 src/capacity_utilization_report.s: src/capacity_utilization_report.cpp.s
@@ -283,7 +246,6 @@ src/capacity_utilization_report.s: src/capacity_utilization_report.cpp.s
 # target to generate assembly for a file
 src/capacity_utilization_report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/capacity_utilization_report.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/capacity_utilization_report.cpp.s
 .PHONY : src/capacity_utilization_report.cpp.s
 
 src/correction_entry.obj: src/correction_entry.cpp.obj
@@ -292,7 +254,6 @@ src/correction_entry.obj: src/correction_entry.cpp.obj
 # target to build an object file
 src/correction_entry.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/correction_entry.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/correction_entry.cpp.obj
 .PHONY : src/correction_entry.cpp.obj
 
 src/correction_entry.i: src/correction_entry.cpp.i
@@ -301,7 +262,6 @@ src/correction_entry.i: src/correction_entry.cpp.i
 # target to preprocess a source file
 src/correction_entry.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/correction_entry.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/correction_entry.cpp.i
 .PHONY : src/correction_entry.cpp.i
 
 src/correction_entry.s: src/correction_entry.cpp.s
@@ -310,7 +270,6 @@ src/correction_entry.s: src/correction_entry.cpp.s
 # target to generate assembly for a file
 src/correction_entry.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/correction_entry.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/correction_entry.cpp.s
 .PHONY : src/correction_entry.cpp.s
 
 src/course.obj: src/course.cpp.obj
@@ -319,7 +278,6 @@ src/course.obj: src/course.cpp.obj
 # target to build an object file
 src/course.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/course.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/course.cpp.obj
 .PHONY : src/course.cpp.obj
 
 src/course.i: src/course.cpp.i
@@ -328,7 +286,6 @@ src/course.i: src/course.cpp.i
 # target to preprocess a source file
 src/course.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/course.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/course.cpp.i
 .PHONY : src/course.cpp.i
 
 src/course.s: src/course.cpp.s
@@ -337,7 +294,6 @@ src/course.s: src/course.cpp.s
 # target to generate assembly for a file
 src/course.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/course.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/course.cpp.s
 .PHONY : src/course.cpp.s
 
 src/defaulters_report.obj: src/defaulters_report.cpp.obj
@@ -346,7 +302,6 @@ src/defaulters_report.obj: src/defaulters_report.cpp.obj
 # target to build an object file
 src/defaulters_report.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/defaulters_report.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/defaulters_report.cpp.obj
 .PHONY : src/defaulters_report.cpp.obj
 
 src/defaulters_report.i: src/defaulters_report.cpp.i
@@ -355,7 +310,6 @@ src/defaulters_report.i: src/defaulters_report.cpp.i
 # target to preprocess a source file
 src/defaulters_report.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/defaulters_report.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/defaulters_report.cpp.i
 .PHONY : src/defaulters_report.cpp.i
 
 src/defaulters_report.s: src/defaulters_report.cpp.s
@@ -364,7 +318,6 @@ src/defaulters_report.s: src/defaulters_report.cpp.s
 # target to generate assembly for a file
 src/defaulters_report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/defaulters_report.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/defaulters_report.cpp.s
 .PHONY : src/defaulters_report.cpp.s
 
 src/domain_exception.obj: src/domain_exception.cpp.obj
@@ -373,7 +326,6 @@ src/domain_exception.obj: src/domain_exception.cpp.obj
 # target to build an object file
 src/domain_exception.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/domain_exception.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/domain_exception.cpp.obj
 .PHONY : src/domain_exception.cpp.obj
 
 src/domain_exception.i: src/domain_exception.cpp.i
@@ -382,7 +334,6 @@ src/domain_exception.i: src/domain_exception.cpp.i
 # target to preprocess a source file
 src/domain_exception.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/domain_exception.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/domain_exception.cpp.i
 .PHONY : src/domain_exception.cpp.i
 
 src/domain_exception.s: src/domain_exception.cpp.s
@@ -391,7 +342,6 @@ src/domain_exception.s: src/domain_exception.cpp.s
 # target to generate assembly for a file
 src/domain_exception.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/domain_exception.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/domain_exception.cpp.s
 .PHONY : src/domain_exception.cpp.s
 
 src/eligibility_report.obj: src/eligibility_report.cpp.obj
@@ -400,7 +350,6 @@ src/eligibility_report.obj: src/eligibility_report.cpp.obj
 # target to build an object file
 src/eligibility_report.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/eligibility_report.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/eligibility_report.cpp.obj
 .PHONY : src/eligibility_report.cpp.obj
 
 src/eligibility_report.i: src/eligibility_report.cpp.i
@@ -409,7 +358,6 @@ src/eligibility_report.i: src/eligibility_report.cpp.i
 # target to preprocess a source file
 src/eligibility_report.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/eligibility_report.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/eligibility_report.cpp.i
 .PHONY : src/eligibility_report.cpp.i
 
 src/eligibility_report.s: src/eligibility_report.cpp.s
@@ -418,7 +366,6 @@ src/eligibility_report.s: src/eligibility_report.cpp.s
 # target to generate assembly for a file
 src/eligibility_report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/eligibility_report.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/eligibility_report.cpp.s
 .PHONY : src/eligibility_report.cpp.s
 
 src/enrollment_engine.obj: src/enrollment_engine.cpp.obj
@@ -427,7 +374,6 @@ src/enrollment_engine.obj: src/enrollment_engine.cpp.obj
 # target to build an object file
 src/enrollment_engine.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/enrollment_engine.cpp.obj
 .PHONY : src/enrollment_engine.cpp.obj
 
 src/enrollment_engine.i: src/enrollment_engine.cpp.i
@@ -436,7 +382,6 @@ src/enrollment_engine.i: src/enrollment_engine.cpp.i
 # target to preprocess a source file
 src/enrollment_engine.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/enrollment_engine.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/enrollment_engine.cpp.i
 .PHONY : src/enrollment_engine.cpp.i
 
 src/enrollment_engine.s: src/enrollment_engine.cpp.s
@@ -445,7 +390,6 @@ src/enrollment_engine.s: src/enrollment_engine.cpp.s
 # target to generate assembly for a file
 src/enrollment_engine.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/enrollment_engine.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/enrollment_engine.cpp.s
 .PHONY : src/enrollment_engine.cpp.s
 
 src/file_replay_capture.obj: src/file_replay_capture.cpp.obj
@@ -454,7 +398,6 @@ src/file_replay_capture.obj: src/file_replay_capture.cpp.obj
 # target to build an object file
 src/file_replay_capture.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/file_replay_capture.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/file_replay_capture.cpp.obj
 .PHONY : src/file_replay_capture.cpp.obj
 
 src/file_replay_capture.i: src/file_replay_capture.cpp.i
@@ -463,7 +406,6 @@ src/file_replay_capture.i: src/file_replay_capture.cpp.i
 # target to preprocess a source file
 src/file_replay_capture.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/file_replay_capture.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/file_replay_capture.cpp.i
 .PHONY : src/file_replay_capture.cpp.i
 
 src/file_replay_capture.s: src/file_replay_capture.cpp.s
@@ -472,7 +414,6 @@ src/file_replay_capture.s: src/file_replay_capture.cpp.s
 # target to generate assembly for a file
 src/file_replay_capture.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/file_replay_capture.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/file_replay_capture.cpp.s
 .PHONY : src/file_replay_capture.cpp.s
 
 src/lecture_schedule_report.obj: src/lecture_schedule_report.cpp.obj
@@ -481,7 +422,6 @@ src/lecture_schedule_report.obj: src/lecture_schedule_report.cpp.obj
 # target to build an object file
 src/lecture_schedule_report.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecture_schedule_report.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecture_schedule_report.cpp.obj
 .PHONY : src/lecture_schedule_report.cpp.obj
 
 src/lecture_schedule_report.i: src/lecture_schedule_report.cpp.i
@@ -490,7 +430,6 @@ src/lecture_schedule_report.i: src/lecture_schedule_report.cpp.i
 # target to preprocess a source file
 src/lecture_schedule_report.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecture_schedule_report.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecture_schedule_report.cpp.i
 .PHONY : src/lecture_schedule_report.cpp.i
 
 src/lecture_schedule_report.s: src/lecture_schedule_report.cpp.s
@@ -499,7 +438,6 @@ src/lecture_schedule_report.s: src/lecture_schedule_report.cpp.s
 # target to generate assembly for a file
 src/lecture_schedule_report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecture_schedule_report.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecture_schedule_report.cpp.s
 .PHONY : src/lecture_schedule_report.cpp.s
 
 src/lecturer.obj: src/lecturer.cpp.obj
@@ -508,7 +446,6 @@ src/lecturer.obj: src/lecturer.cpp.obj
 # target to build an object file
 src/lecturer.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer.cpp.obj
 .PHONY : src/lecturer.cpp.obj
 
 src/lecturer.i: src/lecturer.cpp.i
@@ -517,7 +454,6 @@ src/lecturer.i: src/lecturer.cpp.i
 # target to preprocess a source file
 src/lecturer.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer.cpp.i
 .PHONY : src/lecturer.cpp.i
 
 src/lecturer.s: src/lecturer.cpp.s
@@ -526,7 +462,6 @@ src/lecturer.s: src/lecturer.cpp.s
 # target to generate assembly for a file
 src/lecturer.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer.cpp.s
 .PHONY : src/lecturer.cpp.s
 
 src/lecturer_course_report.obj: src/lecturer_course_report.cpp.obj
@@ -535,7 +470,6 @@ src/lecturer_course_report.obj: src/lecturer_course_report.cpp.obj
 # target to build an object file
 src/lecturer_course_report.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer_course_report.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer_course_report.cpp.obj
 .PHONY : src/lecturer_course_report.cpp.obj
 
 src/lecturer_course_report.i: src/lecturer_course_report.cpp.i
@@ -544,7 +478,6 @@ src/lecturer_course_report.i: src/lecturer_course_report.cpp.i
 # target to preprocess a source file
 src/lecturer_course_report.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer_course_report.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer_course_report.cpp.i
 .PHONY : src/lecturer_course_report.cpp.i
 
 src/lecturer_course_report.s: src/lecturer_course_report.cpp.s
@@ -553,7 +486,6 @@ src/lecturer_course_report.s: src/lecturer_course_report.cpp.s
 # target to generate assembly for a file
 src/lecturer_course_report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer_course_report.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer_course_report.cpp.s
 .PHONY : src/lecturer_course_report.cpp.s
 
 src/lecturer_workload_report.obj: src/lecturer_workload_report.cpp.obj
@@ -562,7 +494,6 @@ src/lecturer_workload_report.obj: src/lecturer_workload_report.cpp.obj
 # target to build an object file
 src/lecturer_workload_report.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer_workload_report.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer_workload_report.cpp.obj
 .PHONY : src/lecturer_workload_report.cpp.obj
 
 src/lecturer_workload_report.i: src/lecturer_workload_report.cpp.i
@@ -571,7 +502,6 @@ src/lecturer_workload_report.i: src/lecturer_workload_report.cpp.i
 # target to preprocess a source file
 src/lecturer_workload_report.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer_workload_report.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer_workload_report.cpp.i
 .PHONY : src/lecturer_workload_report.cpp.i
 
 src/lecturer_workload_report.s: src/lecturer_workload_report.cpp.s
@@ -580,7 +510,6 @@ src/lecturer_workload_report.s: src/lecturer_workload_report.cpp.s
 # target to generate assembly for a file
 src/lecturer_workload_report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lecturer_workload_report.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lecturer_workload_report.cpp.s
 .PHONY : src/lecturer_workload_report.cpp.s
 
 src/lms.obj: src/lms.cpp.obj
@@ -589,7 +518,6 @@ src/lms.obj: src/lms.cpp.obj
 # target to build an object file
 src/lms.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lms.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lms.cpp.obj
 .PHONY : src/lms.cpp.obj
 
 src/lms.i: src/lms.cpp.i
@@ -598,7 +526,6 @@ src/lms.i: src/lms.cpp.i
 # target to preprocess a source file
 src/lms.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lms.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lms.cpp.i
 .PHONY : src/lms.cpp.i
 
 src/lms.s: src/lms.cpp.s
@@ -607,7 +534,6 @@ src/lms.s: src/lms.cpp.s
 # target to generate assembly for a file
 src/lms.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/lms.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/lms.cpp.s
 .PHONY : src/lms.cpp.s
 
 src/main.obj: src/main.cpp.obj
@@ -640,7 +566,6 @@ src/qr_token_capture.obj: src/qr_token_capture.cpp.obj
 # target to build an object file
 src/qr_token_capture.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/qr_token_capture.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/qr_token_capture.cpp.obj
 .PHONY : src/qr_token_capture.cpp.obj
 
 src/qr_token_capture.i: src/qr_token_capture.cpp.i
@@ -649,7 +574,6 @@ src/qr_token_capture.i: src/qr_token_capture.cpp.i
 # target to preprocess a source file
 src/qr_token_capture.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/qr_token_capture.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/qr_token_capture.cpp.i
 .PHONY : src/qr_token_capture.cpp.i
 
 src/qr_token_capture.s: src/qr_token_capture.cpp.s
@@ -658,7 +582,6 @@ src/qr_token_capture.s: src/qr_token_capture.cpp.s
 # target to generate assembly for a file
 src/qr_token_capture.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/qr_token_capture.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/qr_token_capture.cpp.s
 .PHONY : src/qr_token_capture.cpp.s
 
 src/student.obj: src/student.cpp.obj
@@ -667,7 +590,6 @@ src/student.obj: src/student.cpp.obj
 # target to build an object file
 src/student.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/student.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/student.cpp.obj
 .PHONY : src/student.cpp.obj
 
 src/student.i: src/student.cpp.i
@@ -676,7 +598,6 @@ src/student.i: src/student.cpp.i
 # target to preprocess a source file
 src/student.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/student.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/student.cpp.i
 .PHONY : src/student.cpp.i
 
 src/student.s: src/student.cpp.s
@@ -685,7 +606,6 @@ src/student.s: src/student.cpp.s
 # target to generate assembly for a file
 src/student.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/student.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/student.cpp.s
 .PHONY : src/student.cpp.s
 
 src/student_attendance_report.obj: src/student_attendance_report.cpp.obj
@@ -694,7 +614,6 @@ src/student_attendance_report.obj: src/student_attendance_report.cpp.obj
 # target to build an object file
 src/student_attendance_report.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/student_attendance_report.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/student_attendance_report.cpp.obj
 .PHONY : src/student_attendance_report.cpp.obj
 
 src/student_attendance_report.i: src/student_attendance_report.cpp.i
@@ -703,7 +622,6 @@ src/student_attendance_report.i: src/student_attendance_report.cpp.i
 # target to preprocess a source file
 src/student_attendance_report.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/student_attendance_report.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/student_attendance_report.cpp.i
 .PHONY : src/student_attendance_report.cpp.i
 
 src/student_attendance_report.s: src/student_attendance_report.cpp.s
@@ -712,7 +630,6 @@ src/student_attendance_report.s: src/student_attendance_report.cpp.s
 # target to generate assembly for a file
 src/student_attendance_report.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/student_attendance_report.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/student_attendance_report.cpp.s
 .PHONY : src/student_attendance_report.cpp.s
 
 src/timetable.obj: src/timetable.cpp.obj
@@ -721,7 +638,6 @@ src/timetable.obj: src/timetable.cpp.obj
 # target to build an object file
 src/timetable.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/timetable.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/timetable.cpp.obj
 .PHONY : src/timetable.cpp.obj
 
 src/timetable.i: src/timetable.cpp.i
@@ -730,7 +646,6 @@ src/timetable.i: src/timetable.cpp.i
 # target to preprocess a source file
 src/timetable.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/timetable.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/timetable.cpp.i
 .PHONY : src/timetable.cpp.i
 
 src/timetable.s: src/timetable.cpp.s
@@ -739,7 +654,6 @@ src/timetable.s: src/timetable.cpp.s
 # target to generate assembly for a file
 src/timetable.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/timetable.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/timetable.cpp.s
 .PHONY : src/timetable.cpp.s
 
 src/user.obj: src/user.cpp.obj
@@ -748,7 +662,6 @@ src/user.obj: src/user.cpp.obj
 # target to build an object file
 src/user.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/user.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/user.cpp.obj
 .PHONY : src/user.cpp.obj
 
 src/user.i: src/user.cpp.i
@@ -757,7 +670,6 @@ src/user.i: src/user.cpp.i
 # target to preprocess a source file
 src/user.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/user.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/user.cpp.i
 .PHONY : src/user.cpp.i
 
 src/user.s: src/user.cpp.s
@@ -766,7 +678,6 @@ src/user.s: src/user.cpp.s
 # target to generate assembly for a file
 src/user.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/user.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/user.cpp.s
 .PHONY : src/user.cpp.s
 
 src/user_authentication_engine.obj: src/user_authentication_engine.cpp.obj
@@ -775,7 +686,6 @@ src/user_authentication_engine.obj: src/user_authentication_engine.cpp.obj
 # target to build an object file
 src/user_authentication_engine.cpp.obj:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/user_authentication_engine.cpp.obj
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/user_authentication_engine.cpp.obj
 .PHONY : src/user_authentication_engine.cpp.obj
 
 src/user_authentication_engine.i: src/user_authentication_engine.cpp.i
@@ -784,7 +694,6 @@ src/user_authentication_engine.i: src/user_authentication_engine.cpp.i
 # target to preprocess a source file
 src/user_authentication_engine.cpp.i:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/user_authentication_engine.cpp.i
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/user_authentication_engine.cpp.i
 .PHONY : src/user_authentication_engine.cpp.i
 
 src/user_authentication_engine.s: src/user_authentication_engine.cpp.s
@@ -793,32 +702,7 @@ src/user_authentication_engine.s: src/user_authentication_engine.cpp.s
 # target to generate assembly for a file
 src/user_authentication_engine.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms.dir\build.make CMakeFiles/lms.dir/src/user_authentication_engine.cpp.s
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/src/user_authentication_engine.cpp.s
 .PHONY : src/user_authentication_engine.cpp.s
-
-tests/smoke_test.obj: tests/smoke_test.cpp.obj
-.PHONY : tests/smoke_test.obj
-
-# target to build an object file
-tests/smoke_test.cpp.obj:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/tests/smoke_test.cpp.obj
-.PHONY : tests/smoke_test.cpp.obj
-
-tests/smoke_test.i: tests/smoke_test.cpp.i
-.PHONY : tests/smoke_test.i
-
-# target to preprocess a source file
-tests/smoke_test.cpp.i:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/tests/smoke_test.cpp.i
-.PHONY : tests/smoke_test.cpp.i
-
-tests/smoke_test.s: tests/smoke_test.cpp.s
-.PHONY : tests/smoke_test.s
-
-# target to generate assembly for a file
-tests/smoke_test.cpp.s:
-	$(MAKE) $(MAKESILENT) -f CMakeFiles\lms_test.dir\build.make CMakeFiles/lms_test.dir/tests/smoke_test.cpp.s
-.PHONY : tests/smoke_test.cpp.s
 
 # Help Target
 help:
@@ -828,9 +712,7 @@ help:
 	@echo ... depend
 	@echo ... edit_cache
 	@echo ... rebuild_cache
-	@echo ... test
 	@echo ... lms
-	@echo ... lms_test
 	@echo ... src/administrator.obj
 	@echo ... src/administrator.i
 	@echo ... src/administrator.s
@@ -903,9 +785,6 @@ help:
 	@echo ... src/user_authentication_engine.obj
 	@echo ... src/user_authentication_engine.i
 	@echo ... src/user_authentication_engine.s
-	@echo ... tests/smoke_test.obj
-	@echo ... tests/smoke_test.i
-	@echo ... tests/smoke_test.s
 .PHONY : help
 
 
