@@ -199,4 +199,5 @@ CMakeFiles/lms.dir/src/lms.cpp.obj: \
  C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/administrator.hpp \
  C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/enrollment_engine.hpp \
  C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/domain_exception.hpp \
+ C:/Users/ADmin/DOCUME~1/UNIVER~1/Lectures/3RDSEM~1/OBJECT~1/ASSIGN~1/PROJEC~1/MYIMPL~1/LMS-CO~1/include/lms/timetable.hpp \
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/iostream

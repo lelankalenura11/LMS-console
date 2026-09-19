@@ -6,6 +6,7 @@ using namespace std;
 
 class Course;
 class TimeSlot;
+class LMS;
 
 class Lecturer : public User {
     friend ostream& operator<<(ostream& os, const Lecturer& l);
@@ -17,7 +18,7 @@ private:
 public:
     Lecturer(const string& name, const string& username, const string& password);
     void showDashboard() override;
-    void viewEnrolmentList(Course& course);
+    void viewEnrolmentList(Course& course, LMS& lms);
     void openAttendanceSession(TimeSlot slot);
     ~Lecturer() override;
     const string& getName() const;

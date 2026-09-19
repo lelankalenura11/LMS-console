@@ -1,6 +1,8 @@
 #include "lecturer.hpp"
 #include "course.hpp"
 #include "timetable.hpp"
+#include "lms.hpp"
+#include "student.hpp"
 #include <iostream>
 #include <sstream>
 #include <algorithm>
@@ -17,8 +19,31 @@ void Lecturer::showDashboard() {
     cout << "Taught courses: " << taughtCourses.size() << "\n";
 }
 
-void Lecturer::viewEnrolmentList(Course& course) {
-    cout << "Enrolment list for " << course.getCode() << ": " << course.getTitle() << "\n";
+void Lecturer::viewEnrolmentList(Course& course, LMS& lms) {
+    cout << "\n=== Enrolment List for " << course.getCode() << ": " << course.getTitle() << " ===\n";
+    cout << "Credits: " << course.getCredits() << " | Capacity: " << course.getCapacity() << "\n";
+    cout << "Enrolled: " << course.getCurrentEnrollment() << "/" << course.getCapacity() << " students\n";
+    
+    auto enrolled = course.getEnrolledStudents();
+    if (enrolled.empty()) {
+        cout << "No students enrolled.\n";
+        return;
+    }
+    
+    cout << "\n--- Enrolled Students ---\n";
+    for (size_t i = 0; i < enrolled.size(); i++) {
+        cout << i + 1 << ". " << enrolled[i];
+        // Look up student name from LMS
+        for (auto* u : lms.users.getAll()) {
+            if (auto* s = dynamic_cast<Student*>(u)) {
+                if (s->getIndex() == enrolled[i]) {
+                    cout << " - " << s->getName();
+                    break;
+                }
+            }
+        }
+        cout << "\n";
+    }
 }
 
 void Lecturer::openAttendanceSession(TimeSlot slot) {

@@ -37,9 +37,17 @@ static User* adminLogin(LMS& lms) {
 
     cout << "\n--- Admin Login ---\n";
     cout << "Username: ";
-    getline(cin, username);
+    if (!getline(cin, username)) {
+        cin.clear();
+        cout << "Username and password are required.\n";
+        return nullptr;
+    }
     cout << "Password: ";
-    getline(cin, password);
+    if (!getline(cin, password)) {
+        cin.clear();
+        cout << "Username and password are required.\n";
+        return nullptr;
+    }
 
     if (username.empty() || password.empty()) {
         cout << "Username and password are required.\n";
@@ -111,9 +119,17 @@ static User* userLogin(LMS& lms) {
 
     cout << "\n--- Login ---\n";
     cout << "Username: ";
-    getline(cin, username);
+    if (!getline(cin, username)) {
+        cin.clear();
+        cout << "Username and password are required.\n";
+        return nullptr;
+    }
     cout << "Password: ";
-    getline(cin, password);
+    if (!getline(cin, password)) {
+        cin.clear();
+        cout << "Username and password are required.\n";
+        return nullptr;
+    }
 
     if (username.empty() || password.empty()) {
         cout << "Username and password are required.\n";
@@ -132,11 +148,13 @@ static User* userLogin(LMS& lms) {
 
 static void studentMenu(LMS& lms, Student* student) {
     int choice = 0;
-    while (choice != 5) {
+    while (choice != 6) {
         cout << "\n--- Student: " << student->getName() << " ---\n";
         cout << "1. Enrol in Course\n2. Drop Course\n3. View Timetable"
-                  << "\n4. View Dashboard\n5. Logout\nChoice: ";
-        cin >> choice;
+                  << "\n4. View Dashboard\n5. View My Attendance\n6. Logout\nChoice: ";
+        if (!(cin >> choice)) {
+            break;
+        }
         cin.ignore();
         try {
             switch (choice) {
@@ -166,7 +184,13 @@ static void studentMenu(LMS& lms, Student* student) {
             case 4:
                 student->showDashboard();
                 break;
-            case 5:
+            case 5: {
+                StudentAttendanceReport report(student->getIndex());
+                report.generate(lms);
+                report.displayFor(*student);
+                break;
+            }
+            case 6:
                 cout << "Logging out.\n";
                 break;
             default:
@@ -182,11 +206,13 @@ static void studentMenu(LMS& lms, Student* student) {
 
 static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
     int choice = 0;
-    while (choice != 5) {
+    while (choice != 6) {
         cout << "\n--- Lecturer: " << lecturer->getName() << " ---\n";
         cout << "1. View Enrolment List\n2. Open Attendance Session"
-                  << "\n3. View Dashboard\n4. View Courses\n5. Logout\nChoice: ";
-        cin >> choice;
+                  << "\n3. View Dashboard\n4. View Today's Sessions\n5. View Attendance History\n6. Logout\nChoice: ";
+        if (!(cin >> choice)) {
+            break;
+        }
         cin.ignore();
         try {
             switch (choice) {
@@ -196,7 +222,7 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 getline(cin, code);
                 Course* course = lms.courses.find(code);
                 if (!course) throw runtime_error("Course not found: " + code);
-                lecturer->viewEnrolmentList(*course);
+                lecturer->viewEnrolmentList(*course, lms);
                 break;
             }
             case 2: {
@@ -227,7 +253,9 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 }
                 cout << slots.size() + 1 << ". Back\nChoice: ";
                 int slotChoice;
-                cin >> slotChoice;
+                if (!(cin >> slotChoice)) {
+                    break;
+                }
                 cin.ignore();
                 if (slotChoice < 1 || slotChoice > (int)slots.size()) {
                     break;
@@ -246,47 +274,41 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 cout << "Course: " << code << "\n";
                 cout << "Slot: " << selectedSlot.getDay() << " " << selectedSlot.getStartTime() << "-" << selectedSlot.getEndTime() << " @ " << selectedSlot.getLocation() << "\n";
                 cout << "QR Token: " << qr.generateToken() << "\n";
-                cout << "\nEnrolled Students:\n";
+
                 auto enrolledStudents = course->getEnrolledStudents();
                 if (enrolledStudents.empty()) {
-                    cout << "  No students enrolled.\n";
+                    cout << "\nNo students enrolled in this course.\n";
                 } else {
+                    cout << "\nMark attendance for each student (P=Present, L=Late, AB=Absent):\n";
+                    string timestamp = "2026-09-19 " + selectedSlot.getStartTime();
+                    
                     for (const auto& studentIndex : enrolledStudents) {
+                        string studentName = "";
                         for (auto* u : lms.users.getAll()) {
                             if (auto* s = dynamic_cast<Student*>(u)) {
                                 if (s->getIndex() == studentIndex) {
-                                    cout << "  - " << s->getIndex() << ": " << s->getName() << "\n";
+                                    studentName = s->getName();
                                     break;
                                 }
                             }
                         }
-                    }
-                }
-                cout << "\nOptions:\n1. Mark Student Present\n2. Mark Student Late\n3. Close Session\nChoice: ";
-
-                int attChoice = 0;
-                while (attChoice != 3) {
-                    cin >> attChoice;
-                    cin.ignore();
-                    if (attChoice == 1 || attChoice == 2) {
-                        string studentIndex;
-                        cout << "Enter student index: ";
-                        getline(cin, studentIndex);
                         
-                        bool found = false;
-                        for (const auto& enrolledIdx : enrolledStudents) {
-                            if (enrolledIdx == studentIndex) {
-                                found = true;
-                                break;
-                            }
-                        }
-                        if (!found) {
-                            cout << "Student not enrolled in this course.\n";
-                            continue;
-                        }
+                        cout << "\nStudent: " << studentIndex << " - " << studentName << "\n";
+                        cout << "Enter status (P/L/AB): ";
+                        string statusInput;
+                        getline(cin, statusInput);
                         
-                        string status = (attChoice == 1) ? "present" : "late";
-                        string timestamp = "2026-09-19 " + selectedSlot.getStartTime();
+                        string status;
+                        if (statusInput == "P" || statusInput == "p") {
+                            status = "present";
+                        } else if (statusInput == "L" || statusInput == "l") {
+                            status = "late";
+                        } else if (statusInput == "AB" || statusInput == "ab" || statusInput == "Ab" || statusInput == "aB") {
+                            status = "absent";
+                        } else {
+                            cout << "Invalid input, marking as absent.\n";
+                            status = "absent";
+                        }
                         
                         // Save to attendance.txt
                         ofstream out("data/attendance.txt", ios::app);
@@ -294,12 +316,12 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                         out.close();
                         
                         qr.captureNext();
-                        cout << "Attendance marked: " << studentIndex << " - " << status << "\n";
+                        cout << "Marked: " << studentName << " - " << status << "\n";
                     }
                 }
 
                 session.close();
-                cout << "Attendance session completed.\n";
+                cout << "\nAttendance session completed for all students.\n";
                 break;
             }
             case 3:
@@ -318,12 +340,26 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                             if (slots.empty()) {
                                 cout << "  No timetable slots configured.\n";
                             } else {
-                                for (size_t i = 0; i < slots.size(); i++) {
-                                    cout << "  " << i + 1 << ". " << slots[i].getDay() << " "
-                                         << slots[i].getStartTime() << "-" << slots[i].getEndTime()
-                                         << " @ " << slots[i].getLocation() << "\n";
+                                cout << "  Weekly Schedule:\n";
+                                // Sort slots by day order
+                                vector<TimeSlot> sortedSlots = slots;
+                                sort(sortedSlots.begin(), sortedSlots.end(), [](const TimeSlot& a, const TimeSlot& b) {
+                                    vector<string> days = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
+                                    int dayA = -1, dayB = -1;
+                                    for (size_t i = 0; i < days.size(); i++) {
+                                        if (a.getDay() == days[i]) dayA = i;
+                                        if (b.getDay() == days[i]) dayB = i;
+                                    }
+                                    if (dayA != dayB) return dayA < dayB;
+                                    return a.getStartTime() < b.getStartTime();
+                                });
+                                for (size_t i = 0; i < sortedSlots.size(); i++) {
+                                    cout << "    " << i + 1 << ". " << sortedSlots[i].getDay() << " "
+                                         << sortedSlots[i].getStartTime() << "-" << sortedSlots[i].getEndTime()
+                                         << " @ " << sortedSlots[i].getLocation() << "\n";
                                 }
                             }
+                            cout << "  Enrolled: " << c->getCurrentEnrollment() << "/" << c->getCapacity() << " students\n";
                         }
                     }
                     if (!hasCourses) {
@@ -332,12 +368,85 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 }
                 break;
             case 4: {
+                // View Today's Sessions
+                string today;
+                cout << "Enter today's day (e.g., Mon, Tue, Wed): ";
+                getline(cin, today);
+                
+                cout << "\n=== Today's Sessions (" << today << ") ===\n";
                 auto courses = lms.courses.getAll();
-                for (auto* c : courses)
-                    cout << *c << "\n";
+                bool hasSessions = false;
+                for (auto* c : courses) {
+                    if (c->getAssignedLecturer() == lecturer->getLecturerId()) {
+                        auto slots = c->getTimetable()->getSlots();
+                        for (const auto& slot : slots) {
+                            if (slot.getDay() == today) {
+                                hasSessions = true;
+                                cout << "\nCourse: " << c->getCode() << " - " << c->getTitle() << "\n";
+                                cout << "  Time: " << slot.getStartTime() << "-" << slot.getEndTime() << "\n";
+                                cout << "  Location: " << slot.getLocation() << "\n";
+                                cout << "  Enrolled: " << c->getCurrentEnrollment() << " students\n";
+                            }
+                        }
+                    }
+                }
+                if (!hasSessions) {
+                    cout << "No sessions scheduled for today.\n";
+                }
                 break;
             }
-            case 5:
+            case 5: {
+                // View Attendance History
+                string code;
+                cout << "Enter course code: ";
+                getline(cin, code);
+                Course* course = lms.courses.find(code);
+                if (!course) {
+                    cout << "Course not found.\n";
+                    break;
+                }
+                if (course->getAssignedLecturer() != lecturer->getLecturerId()) {
+                    cout << "You are not assigned to this course.\n";
+                    break;
+                }
+                
+                cout << "\n=== Attendance History for " << code << " ===\n";
+                ifstream in("data/attendance.txt");
+                if (!in.is_open()) {
+                    cout << "No attendance records found.\n";
+                    break;
+                }
+                string line;
+                bool hasRecords = false;
+                while (getline(in, line)) {
+                    if (line.empty()) continue;
+                    istringstream ss(line);
+                    string cCode, studentIndex, timestamp, status, lecturerId;
+                    if (getline(ss, cCode, ',') && cCode == code &&
+                        getline(ss, studentIndex, ',') &&
+                        getline(ss, timestamp, ',') &&
+                        getline(ss, status, ',') &&
+                        getline(ss, lecturerId)) {
+                        hasRecords = true;
+                        string studentName = "";
+                        for (auto* u : lms.users.getAll()) {
+                            if (auto* s = dynamic_cast<Student*>(u)) {
+                                if (s->getIndex() == studentIndex) {
+                                    studentName = s->getName();
+                                    break;
+                                }
+                            }
+                        }
+                        cout << "  " << studentIndex << " (" << studentName << ") - " << timestamp << " - " << status << "\n";
+                    }
+                }
+                in.close();
+                if (!hasRecords) {
+                    cout << "No attendance records for this course.\n";
+                }
+                break;
+            }
+            case 6:
                 cout << "Logging out.\n";
                 break;
             default:
@@ -357,7 +466,9 @@ static void adminMenu(LMS& lms, Administrator* admin) {
         cout << "\n--- Administrator ---\n";
         cout << "1. Manage Users\n2. Manage Courses\n3. Generate Reports"
                   << "\n4. View Dashboard\n5. View All Users\n6. Logout\nChoice: ";
-        cin >> choice;
+        if (!(cin >> choice)) {
+            break;
+        }
         cin.ignore();
         try {
             switch (choice) {
@@ -373,11 +484,19 @@ static void adminMenu(LMS& lms, Administrator* admin) {
                           << "\n4. Lecture Schedule\n5. Eligibility"
                           << "\n6. Defaulters\n7. Capacity Utilization\nChoice: ";
                 int rChoice;
-                cin >> rChoice;
+                if (!(cin >> rChoice)) {
+                    break;
+                }
                 cin.ignore();
                 unique_ptr<Report> report;
                 switch (rChoice) {
-                case 1: report = make_unique<StudentAttendanceReport>(""); break;
+                case 1: {
+                    string studentId;
+                    cout << "Enter student index (e.g., STU-1): ";
+                    getline(cin, studentId);
+                    report = make_unique<StudentAttendanceReport>(studentId);
+                    break;
+                }
                 case 2: report = make_unique<LecturerCourseReport>(); break;
                 case 3: report = make_unique<LecturerWorkloadReport>(); break;
                 case 4: report = make_unique<LectureScheduleReport>(); break;
@@ -426,7 +545,9 @@ int main() {
     int mainChoice = 0;
     while (mainChoice != 4) {
         printMainMenu();
-        cin >> mainChoice;
+        if (!(cin >> mainChoice)) {
+            break;
+        }
         cin.ignore();
 
         if (mainChoice == 1) {
@@ -440,7 +561,9 @@ int main() {
             int newUserChoice = 0;
             while (newUserChoice != 2) {
                 printNewUserMenu();
-                cin >> newUserChoice;
+                if (!(cin >> newUserChoice)) {
+                    break;
+                }
                 cin.ignore();
 
                 if (newUserChoice == 1) {
