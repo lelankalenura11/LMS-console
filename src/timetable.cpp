@@ -57,6 +57,10 @@ void Timetable::removeSlot(TimeSlot slot) {
         [&](const TimeSlot& s) { return s == slot; }), slots.end());
 }
 
+void Timetable::clear() {
+    slots.clear();
+}
+
 ostream& operator<<(ostream& os, const Timetable& tt) {
     os << "Timetable[";
     for (size_t i = 0; i < tt.slots.size(); ++i) {

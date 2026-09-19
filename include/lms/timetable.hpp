@@ -29,6 +29,7 @@ public:
     void display() const;
     const vector<TimeSlot>& getSlots() const;
     void removeSlot(TimeSlot slot);
+    void clear();
     friend ostream& operator<<(ostream& os, const Timetable& tt);
 };
 

@@ -34,6 +34,12 @@ add_executable(lms
 
 target_include_directories(lms PRIVATE include/lms)
 
+add_custom_command(TARGET lms POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+    ${CMAKE_SOURCE_DIR}/data $<TARGET_FILE_DIR:lms>/data
+    COMMENT "Copying data files to build output"
+)
+
 option(BUILD_TESTING "Build tests" OFF)
 
 if(BUILD_TESTING)

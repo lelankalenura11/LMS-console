@@ -196,10 +196,10 @@ static void adminMenu(LMS& lms, Administrator* admin) {
         try {
             switch (choice) {
             case 1:
-                admin->manageUsers();
+                admin->manageUsers(lms);
                 break;
             case 2:
-                admin->manageCourses();
+                admin->manageCourses(lms);
                 break;
             case 3: {
                 cout << "Report types:\n1. Student Attendance"
