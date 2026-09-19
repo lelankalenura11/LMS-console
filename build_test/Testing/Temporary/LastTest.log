@@ -1,0 +1,34 @@
+Start testing: Sep 20 01:01 Sri Lanka Standard Time
+----------------------------------------------------------
+1/1 Testing: lms_smoke_test
+1/1 Test: lms_smoke_test
+Command: "D:/Programming/C++/OOP Project/LMS-console-Proj/build_test/lms_test.exe"
+Directory: D:/Programming/C++/OOP Project/LMS-console-Proj/build_test
+"lms_smoke_test" start time: Sep 20 01:01 Sri Lanka Standard Time
+Output:
+----------------------------------------------------------
+=== LMS Smoke Test ===
+[PASS] DomainException hierarchy
+LectureCourse grading: 40% Midterm + 60% Final Exam
+[PASS] LectureCourse
+LabCourse grading: 30% Lab Practical + 30% Lab Report + 40% Final Exam
+[PASS] LabCourse
+ProjectCourse grading: 20% Proposal + 50% Final Project + 30% Presentation
+[PASS] ProjectCourse
+[PASS] TimeSlot overlap
+[PASS] Timetable clash detection
+[PASS] Prerequisite check
+[PASS] Student creation
+[PASS] Repository save/load
+[PASS] CourseFullException
+
+All smoke tests passed!
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"lms_smoke_test" end time: Sep 20 01:01 Sri Lanka Standard Time
+"lms_smoke_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Sep 20 01:01 Sri Lanka Standard Time

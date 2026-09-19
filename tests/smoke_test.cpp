@@ -4,12 +4,6 @@
 #include "timetable.hpp"
 #include "enrollment_engine.hpp"
 #include "domain_exception.hpp"
-#include "lms.hpp"
-#include "student.hpp"
-#include "course.hpp"
-#include "timetable.hpp"
-#include "enrollment_engine.hpp"
-#include "domain_exception.hpp"
 #include <iostream>
 #include <cassert>
 using namespace std;
@@ -78,7 +72,6 @@ int main() {
     repo.save(s);
     repo.flushToFile();
     cout << "[PASS] Repository save/load\n";
-    delete s;
 
     // Test 7: Enrollment with capacity check
     Student* stu = new Student("Bob", "bob", "pass456", 2023);

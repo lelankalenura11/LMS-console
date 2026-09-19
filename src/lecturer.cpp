@@ -70,6 +70,13 @@ Lecturer* Lecturer::fromCSV(const string& line) {
     if (fields.size() < 5) return nullptr;
     Lecturer* l = new Lecturer(fields[3], fields[1], fields[2]);
     l->lecturerId = fields[4];
+    try {
+        size_t dash = fields[4].find_last_of('-');
+        if (dash != string::npos && dash + 1 < fields[4].size()) {
+            int num = stoi(fields[4].substr(dash + 1));
+            if (num > lecturerCounter) lecturerCounter = num;
+        }
+    } catch (...) {}
     return l;
 }
 

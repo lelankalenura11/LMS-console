@@ -73,6 +73,22 @@ static void removeCourseTimetable(const string& code) {
     out.close();
 }
 
+static void removeCourseEnrollments(const string& code) {
+    ifstream in("data/enrollments.txt");
+    if (!in.is_open()) return;
+    vector<string> lines;
+    string line;
+    while (getline(in, line)) {
+        if (line.empty()) continue;
+        string c = line.substr(0, line.find(','));
+        if (c != code) lines.push_back(line);
+    }
+    in.close();
+    ofstream out("data/enrollments.txt");
+    for (auto& l : lines) out << l << "\n";
+    out.close();
+}
+
 Administrator::Administrator(const string& username, const string& password)
     : User(username, password) {}
 
@@ -204,7 +220,8 @@ void Administrator::manageCourses(LMS& lms) {
             if (lms.courses.find(code)) {
                 lms.courses.remove(code);
                 removeCourseTimetable(code);
-                cout << "Course removed from data/courses.txt and timetable from data/timetables.txt.\n";
+                removeCourseEnrollments(code);
+                cout << "Course removed from data/courses.txt, timetable from data/timetables.txt, and enrollments from data/enrollments.txt.\n";
             } else {
                 cout << "Course not found.\n";
             }
@@ -310,7 +327,13 @@ void Administrator::generateReports(LMS& lms) {
         try {
             unique_ptr<Report> report;
             switch (choice) {
-            case 1: report = make_unique<StudentAttendanceReport>(""); break;
+            case 1: {
+                string studentId;
+                cout << "Enter student index (e.g., STU-1): ";
+                getline(cin, studentId);
+                report = make_unique<StudentAttendanceReport>(studentId);
+                break;
+            }
             case 2: report = make_unique<LecturerCourseReport>(); break;
             case 3: report = make_unique<LecturerWorkloadReport>(); break;
             case 4: report = make_unique<LectureScheduleReport>(); break;
