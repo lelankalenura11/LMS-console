@@ -77,7 +77,7 @@ Administrator::Administrator(const string& username, const string& password)
     : User(username, password) {}
 
 void Administrator::showDashboard() {
-    cout << "=== Administrator Dashboard ===\n";
+    cout << "===== Administrator Dashboard =====\n";
     cout << "1. Manage Users\n2. Manage Courses\n3. Generate Reports\n4. Logout\n";
 }
 

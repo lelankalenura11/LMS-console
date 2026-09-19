@@ -1,38 +1,40 @@
 #include "student.hpp"
 #include "course.hpp"
 #include "timetable.hpp"
+
 #include <iostream>
 #include <iomanip>
 #include <sstream>
 #include <algorithm>
+
 using namespace std;
 
 int Student::studentCounter = 0;
 
 Student::Student(const string& name, const string& username, const string& password, int year)
     : User(username, password), name(name), year(year), timetable(nullptr) {
-    index = "STU-" + to_string(++studentCounter);
+    index = "STUDENT-" + to_string(++studentCounter);
     timetable = new Timetable();
 }
 
 void Student::showDashboard() {
-    cout << "=== Student Dashboard ===\n";
+    cout << "===== Student Dashboard =====\n";
     cout << "Name: " << name << " | Index: " << index << " | Year: " << year << "\n";
     cout << "Enrolled courses: " << enrolledCourses.size() << "\n";
-    for (const auto* c : enrolledCourses)
-        cout << "  - " << c->getCode() << ": " << c->getTitle() << "\n";
+    for (const Course* c : enrolledCourses) {
+    cout << "  - " << c->getCode() << ": " << c->getTitle() << "\n";
+    }
 }
 
 void Student::enrol(Course& course) {
-    for (const auto* c : enrolledCourses) {
-        if (c == &course) return;
+    for (const Course* c : enrolledCourses) {
+    if (c == &course) return;
     }
     enrolledCourses.push_back(&course);
 }
 
 void Student::drop(Course& course) {
-    auto it = find(enrolledCourses.begin(), enrolledCourses.end(), &course);
-    if (it != enrolledCourses.end()) enrolledCourses.erase(it);
+    enrolledCourses.erase(remove(enrolledCourses.begin(), enrolledCourses.end(), &course), enrolledCourses.end());
 }
 
 void Student::viewTimetable() {
@@ -50,7 +52,7 @@ Timetable* Student::getTimetable() const { return timetable; }
 
 string Student::getKey() const { return username; }
 string Student::toCSV() const {
-    return "STU," + username + "," + password + "," + name + "," + index + "," + to_string(year);
+    return "STUDENT," + username + "," + password + "," + name + "," + index + "," + to_string(year);
 }
 
 Student* Student::fromCSV(const string& line) {

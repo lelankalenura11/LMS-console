@@ -11,7 +11,7 @@ void LecturerWorkloadReport::generate(LMS& lms) {
     rows.clear();
     map<string, int> workload;
     auto courses = lms.courses.getAll();
-    for (const auto* c : courses) {
+    for (const Course* c : courses) {
         const string& lid = c->getAssignedLecturer();
         workload[lid] += c->getCredits();
     }
@@ -25,7 +25,7 @@ void LecturerWorkloadReport::generate(LMS& lms) {
 void LecturerWorkloadReport::exportCSV(const string& path) {
     ofstream file(path);
     file << "LecturerID,TotalCredits\n";
-    for (const auto& row : rows) {
+    for (const Row& row : rows) {
         file << row.cells[0] << "," << row.cells[1] << "\n";
     }
 }

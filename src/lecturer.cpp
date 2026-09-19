@@ -14,7 +14,7 @@ Lecturer::Lecturer(const string& name, const string& username, const string& pas
 }
 
 void Lecturer::showDashboard() {
-    cout << "=== Lecturer Dashboard ===\n";
+    cout << "===== Lecturer Dashboard =====\n";
     cout << "Name: " << name << " | ID: " << lecturerId << "\n";
     cout << "Taught courses: " << taughtCourses.size() << "\n";
 }

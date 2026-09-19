@@ -9,7 +9,7 @@ using namespace std;
 void LecturerCourseReport::generate(LMS& lms) {
     rows.clear();
     auto courses = lms.courses.getAll();
-    for (const auto* c : courses) {
+    for (const Course* c : courses) {
         Row row;
         row.cells = {c->getCode(), c->getTitle(), c->getAssignedLecturer(),
                      to_string(c->getCurrentEnrollment()), to_string(c->getCapacity())};

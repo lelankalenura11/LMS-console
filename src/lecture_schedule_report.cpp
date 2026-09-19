@@ -13,7 +13,7 @@ LectureScheduleReport::LectureScheduleReport(Period period)
 void LectureScheduleReport::generate(LMS& lms) {
     entries.clear();
     auto courses = lms.courses.getAll();
-    for (const auto* c : courses) {
+    for (const Course* c : courses) {
         Timetable* tt = c->getTimetable();
         if (tt) {
             for (const auto& slot : tt->getSlots()) {
