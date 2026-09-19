@@ -1816,6 +1816,7 @@ CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/basic_string.tcc
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/char_traits.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/charconv.h
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/codecvt.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/concept_check.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/cpp_type_traits.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/cxxabi_forced.h
@@ -1824,6 +1825,7 @@ CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/exception.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/exception_defines.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/exception_ptr.h
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/fstream.tcc
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/functexcept.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/functional_hash.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/hash_bytes.h
@@ -1851,6 +1853,7 @@ CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/ptr_traits.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/range_access.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/requires_hosted.h
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/sstream.tcc
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/std_abs.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stdexcept_except.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/bits/stdexcept_throw.h
@@ -1895,6 +1898,7 @@ CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ext/numeric_traits.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ext/string_conversions.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ext/type_traits.h
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/fstream
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/initializer_list
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/ios
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/iosfwd
@@ -1905,6 +1909,7 @@ CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/execution_defs.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/glue_algorithm_defs.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/pstl/pstl_config.h
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/sstream
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/stdexcept
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/stdlib.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/streambuf
@@ -1916,8 +1921,10 @@ CMakeFiles/lms.dir/src/enrollment_engine.cpp.obj
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/typeinfo
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/vector
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/atomic_word.h
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/basic_file.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/c++allocator.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/c++config.h
+ C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/c++io.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/c++locale.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/cpu_defines.h
  C:/ProgramData/mingw64/mingw64/lib/gcc/x86_64-w64-mingw32/16.1.0/include/c++/x86_64-w64-mingw32/bits/ctype_base.h
@@ -3130,6 +3137,8 @@ CMakeFiles/lms.dir/src/lms.cpp.obj
  C:/ProgramData/mingw64/mingw64/x86_64-w64-mingw32/include/wctype.h
  C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/include/lms/administrator.hpp
  C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/include/lms/course.hpp
+ C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/include/lms/domain_exception.hpp
+ C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/include/lms/enrollment_engine.hpp
  C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/include/lms/lecturer.hpp
  C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/include/lms/lms.hpp
  C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/include/lms/repository.hpp

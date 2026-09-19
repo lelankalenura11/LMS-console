@@ -206,6 +206,12 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 Course* course = lms.courses.find(code);
                 if (!course) throw runtime_error("Course not found: " + code);
 
+                // Check if lecturer is assigned to this course
+                if (course->getAssignedLecturer() != lecturer->getLecturerId()) {
+                    cout << "You are not assigned to this course.\n";
+                    break;
+                }
+
                 auto slots = course->getTimetable()->getSlots();
                 if (slots.empty()) {
                     cout << "No timetable slots for this course.\n";
@@ -240,15 +246,55 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 cout << "Course: " << code << "\n";
                 cout << "Slot: " << selectedSlot.getDay() << " " << selectedSlot.getStartTime() << "-" << selectedSlot.getEndTime() << " @ " << selectedSlot.getLocation() << "\n";
                 cout << "QR Token: " << qr.generateToken() << "\n";
-                cout << "\nOptions:\n1. Simulate Student QR Scan\n2. Close Session\nChoice: ";
+                cout << "\nEnrolled Students:\n";
+                auto enrolledStudents = course->getEnrolledStudents();
+                if (enrolledStudents.empty()) {
+                    cout << "  No students enrolled.\n";
+                } else {
+                    for (const auto& studentIndex : enrolledStudents) {
+                        for (auto* u : lms.users.getAll()) {
+                            if (auto* s = dynamic_cast<Student*>(u)) {
+                                if (s->getIndex() == studentIndex) {
+                                    cout << "  - " << s->getIndex() << ": " << s->getName() << "\n";
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                }
+                cout << "\nOptions:\n1. Mark Student Present\n2. Mark Student Late\n3. Close Session\nChoice: ";
 
                 int attChoice = 0;
-                while (attChoice != 2) {
+                while (attChoice != 3) {
                     cin >> attChoice;
                     cin.ignore();
-                    if (attChoice == 1) {
+                    if (attChoice == 1 || attChoice == 2) {
+                        string studentIndex;
+                        cout << "Enter student index: ";
+                        getline(cin, studentIndex);
+                        
+                        bool found = false;
+                        for (const auto& enrolledIdx : enrolledStudents) {
+                            if (enrolledIdx == studentIndex) {
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (!found) {
+                            cout << "Student not enrolled in this course.\n";
+                            continue;
+                        }
+                        
+                        string status = (attChoice == 1) ? "present" : "late";
+                        string timestamp = "2026-09-19 " + selectedSlot.getStartTime();
+                        
+                        // Save to attendance.txt
+                        ofstream out("data/attendance.txt", ios::app);
+                        out << code << "," << studentIndex << "," << timestamp << "," << status << "," << lecturer->getLecturerId() << "\n";
+                        out.close();
+                        
                         qr.captureNext();
-                        cout << "Student attendance captured.\n";
+                        cout << "Attendance marked: " << studentIndex << " - " << status << "\n";
                     }
                 }
 
@@ -257,7 +303,33 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 break;
             }
             case 3:
-                lecturer->showDashboard();
+                // Show lecturer dashboard with assigned courses and timetable
+                {
+                    cout << "\n=== Lecturer Dashboard ===\n";
+                    cout << "Name: " << lecturer->getName() << " | ID: " << lecturer->getLecturerId() << "\n";
+                    cout << "\n--- Your Assigned Courses ---\n";
+                    auto courses = lms.courses.getAll();
+                    bool hasCourses = false;
+                    for (auto* c : courses) {
+                        if (c->getAssignedLecturer() == lecturer->getLecturerId()) {
+                            hasCourses = true;
+                            cout << "\nCourse: " << c->getCode() << " - " << c->getTitle() << "\n";
+                            auto slots = c->getTimetable()->getSlots();
+                            if (slots.empty()) {
+                                cout << "  No timetable slots configured.\n";
+                            } else {
+                                for (size_t i = 0; i < slots.size(); i++) {
+                                    cout << "  " << i + 1 << ". " << slots[i].getDay() << " "
+                                         << slots[i].getStartTime() << "-" << slots[i].getEndTime()
+                                         << " @ " << slots[i].getLocation() << "\n";
+                                }
+                            }
+                        }
+                    }
+                    if (!hasCourses) {
+                        cout << "No courses assigned.\n";
+                    }
+                }
                 break;
             case 4: {
                 auto courses = lms.courses.getAll();

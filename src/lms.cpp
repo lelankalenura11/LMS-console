@@ -2,9 +2,38 @@
 #include "student.hpp"
 #include "lecturer.hpp"
 #include "administrator.hpp"
+#include "enrollment_engine.hpp"
 #include <iostream>
 #include <sstream>
+#include <fstream>
 using namespace std;
+
+static const string ENROLLMENT_FILE = "data/enrollments.txt";
+
+static void loadEnrollments(LMS& lms) {
+    ifstream in(ENROLLMENT_FILE);
+    if (!in.is_open()) return;
+    string line;
+    while (getline(in, line)) {
+        if (line.empty()) continue;
+        istringstream ss(line);
+        string courseCode, studentIndex;
+        if (getline(ss, courseCode, ',') && getline(ss, studentIndex)) {
+            Course* course = lms.courses.find(courseCode);
+            if (!course) continue;
+            for (auto* u : lms.users.getAll()) {
+                if (auto* s = dynamic_cast<Student*>(u)) {
+                    if (s->getIndex() == studentIndex) {
+                        course->enrollStudent(studentIndex);
+                        s->enrol(*course);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+    in.close();
+}
 
 LMS::LMS()
     : users("data/users.txt", [](const string& line) -> User* {
@@ -36,6 +65,10 @@ void LMS::loadData() {
         authEngine.registerUser(u);
     }
     courses.load();
+    
+    // Load enrollments after users and courses are loaded
+    loadEnrollments(*this);
+    
     cout << "Data loaded successfully.\n";
 }
 
