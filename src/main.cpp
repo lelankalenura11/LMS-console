@@ -22,22 +22,54 @@
 #include <csignal>
 using namespace std;
 
-static void printMenu() {
+static void printMainMenu() {
     cout << "\n=== LMS Main Menu ===\n";
-    cout << "1. Login as Admin\n2. Login as Student\n3. Login as Lecturer\n4. Exit\nChoice: ";
+    cout << "1. Admin Login\n2. New User\n3. Login\n4. Exit\nChoice: ";
 }
 
-// Admin credentials (hardcoded as required)
-static const string ADMIN_USERNAME = "aeonix";
-static const string ADMIN_PASSWORD = "pass123";
+static void printNewUserMenu() {
+    cout << "\n=== New User ===\n";
+    cout << "1. Register\n2. Back\nChoice: ";
+}
 
-// Register a new student or lecturer, then authenticate and return the User*.
-// Returns nullptr if registration or login fails.
-static User* registerAndLogin(LMS& lms, bool asStudent) {
+static User* adminLogin(LMS& lms) {
+    string username, password;
+
+    cout << "\n--- Admin Login ---\n";
+    cout << "Username: ";
+    getline(cin, username);
+    cout << "Password: ";
+    getline(cin, password);
+
+    if (username.empty() || password.empty()) {
+        cout << "Username and password are required.\n";
+        return nullptr;
+    }
+
+    User* user = lms.authEngine.authenticate(username, password);
+    if (user && dynamic_cast<Administrator*>(user)) {
+        cout << "Login successful. Welcome " << username << "\n";
+        return user;
+    } else {
+        cout << "Invalid admin credentials.\n";
+        return nullptr;
+    }
+}
+
+static void newUserRegister(LMS& lms) {
     string name, username, password;
-    int year = 0;
+    int userType = 0;
 
-    cout << "\n--- Registration ---\n";
+    cout << "\n--- New User Registration ---\n";
+    cout << "User type (1. Student, 2. Lecturer): ";
+    cin >> userType;
+    cin.ignore();
+
+    if (userType != 1 && userType != 2) {
+        cout << "Invalid user type.\n";
+        return;
+    }
+
     cout << "Name: ";
     getline(cin, name);
     cout << "Username: ";
@@ -47,18 +79,23 @@ static User* registerAndLogin(LMS& lms, bool asStudent) {
 
     if (username.empty() || password.empty() || name.empty()) {
         cout << "All fields are required.\n";
-        return nullptr;
+        return;
     }
     if (lms.authEngine.findUser(username)) {
         cout << "Username already exists.\n";
-        return nullptr;
+        return;
     }
 
     User* user = nullptr;
-    if (asStudent) {
+    if (userType == 1) {
+        int year = 0;
         cout << "Year (1-4): ";
         cin >> year;
         cin.ignore();
+        if (year < 1 || year > 4) {
+            cout << "Invalid year. Must be 1-4.\n";
+            return;
+        }
         user = new Student(name, username, password, year);
     } else {
         user = new Lecturer(name, username, password);
@@ -66,8 +103,31 @@ static User* registerAndLogin(LMS& lms, bool asStudent) {
 
     lms.users.save(user);
     lms.authEngine.registerUser(user);
-    cout << "Registration successful. Logged in as " << username << "\n";
-    return user;
+    cout << "Registration successful.\n";
+}
+
+static User* userLogin(LMS& lms) {
+    string username, password;
+
+    cout << "\n--- Login ---\n";
+    cout << "Username: ";
+    getline(cin, username);
+    cout << "Password: ";
+    getline(cin, password);
+
+    if (username.empty() || password.empty()) {
+        cout << "Username and password are required.\n";
+        return nullptr;
+    }
+
+    User* user = lms.authEngine.authenticate(username, password);
+    if (user) {
+        cout << "Login successful. Welcome " << username << "\n";
+        return user;
+    } else {
+        cout << "Invalid credentials.\n";
+        return nullptr;
+    }
 }
 
 static void studentMenu(LMS& lms, Student* student) {
@@ -145,19 +205,53 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 getline(cin, code);
                 Course* course = lms.courses.find(code);
                 if (!course) throw runtime_error("Course not found: " + code);
+
                 auto slots = course->getTimetable()->getSlots();
                 if (slots.empty()) {
                     cout << "No timetable slots for this course.\n";
+                    cout << "Please set up timetable via Admin -> Manage Courses -> Enter Timetable\n";
                     break;
                 }
-                TimeSlot slot = slots[0];
+
+                cout << "\n--- Available Timetable Slots for " << code << " ---\n";
+                for (size_t i = 0; i < slots.size(); i++) {
+                    cout << i + 1 << ". " << slots[i].getDay() << " "
+                         << slots[i].getStartTime() << "-" << slots[i].getEndTime()
+                         << " @ " << slots[i].getLocation() << "\n";
+                }
+                cout << slots.size() + 1 << ". Back\nChoice: ";
+                int slotChoice;
+                cin >> slotChoice;
+                cin.ignore();
+                if (slotChoice < 1 || slotChoice > (int)slots.size()) {
+                    break;
+                }
+                TimeSlot selectedSlot = slots[slotChoice - 1];
+
                 QRTokenCapture qr;
-                qr.setSessionId(code + "_" + lecturer->getLecturerId());
+                qr.setSessionId(code + "_" + lecturer->getLecturerId() + "_" + selectedSlot.getDay() + "_" + selectedSlot.getStartTime());
                 AttendanceSession session(code + "_att", code, &qr);
-                lecturer->openAttendanceSession(slot);
+
+                // Open attendance session
                 session.open();
-                qr.captureNext();
-                qr.captureNext();
+                lecturer->openAttendanceSession(selectedSlot);
+
+                cout << "\n--- Attendance Session Active ---\n";
+                cout << "Course: " << code << "\n";
+                cout << "Slot: " << selectedSlot.getDay() << " " << selectedSlot.getStartTime() << "-" << selectedSlot.getEndTime() << " @ " << selectedSlot.getLocation() << "\n";
+                cout << "QR Token: " << qr.generateToken() << "\n";
+                cout << "\nOptions:\n1. Simulate Student QR Scan\n2. Close Session\nChoice: ";
+
+                int attChoice = 0;
+                while (attChoice != 2) {
+                    cin >> attChoice;
+                    cin.ignore();
+                    if (attChoice == 1) {
+                        qr.captureNext();
+                        cout << "Student attendance captured.\n";
+                    }
+                }
+
                 session.close();
                 cout << "Attendance session completed.\n";
                 break;
@@ -257,42 +351,43 @@ int main() {
     LMS lms;
     lms.loadData();
 
-    string username, password;
     int mainChoice = 0;
     while (mainChoice != 4) {
-        printMenu();
+        printMainMenu();
         cin >> mainChoice;
         cin.ignore();
 
         if (mainChoice == 1) {
-            // Admin login with hardcoded credentials
-            cout << "Username: ";
-            getline(cin, username);
-            cout << "Password: ";
-            getline(cin, password);
-
-            if (username == ADMIN_USERNAME && password == ADMIN_PASSWORD) {
-                Administrator* admin = dynamic_cast<Administrator*>(lms.authEngine.findUser(username));
-                if (!admin) {
-                    admin = new Administrator(ADMIN_USERNAME, ADMIN_PASSWORD);
-                    lms.users.save(admin);
-                    lms.authEngine.registerUser(admin);
-                }
+            // Admin Login only
+            User* user = adminLogin(lms);
+            if (auto* admin = dynamic_cast<Administrator*>(user)) {
                 adminMenu(lms, admin);
-            } else {
-                cout << "Invalid admin credentials.\n";
             }
         } else if (mainChoice == 2) {
-            // Student: register first, then login
-            User* user = registerAndLogin(lms, true);
-            if (auto* s = dynamic_cast<Student*>(user)) {
-                studentMenu(lms, s);
+            // New User: Register only
+            int newUserChoice = 0;
+            while (newUserChoice != 2) {
+                printNewUserMenu();
+                cin >> newUserChoice;
+                cin.ignore();
+
+                if (newUserChoice == 1) {
+                    newUserRegister(lms);
+                } else if (newUserChoice == 2) {
+                    break;
+                } else {
+                    cout << "Invalid choice.\n";
+                }
             }
         } else if (mainChoice == 3) {
-            // Lecturer: register first, then login
-            User* user = registerAndLogin(lms, false);
-            if (auto* l = dynamic_cast<Lecturer*>(user)) {
+            // Login for existing users
+            User* user = userLogin(lms);
+            if (auto* s = dynamic_cast<Student*>(user)) {
+                studentMenu(lms, s);
+            } else if (auto* l = dynamic_cast<Lecturer*>(user)) {
                 lecturerMenu(lms, l);
+            } else if (auto* admin = dynamic_cast<Administrator*>(user)) {
+                adminMenu(lms, admin);
             }
         } else if (mainChoice == 4) {
             cout << "Goodbye.\n";

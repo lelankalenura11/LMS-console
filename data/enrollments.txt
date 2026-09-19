@@ -1,0 +1,10 @@
+CS301,david
+CS301,emma
+CS302,frankg
+CS302,gracek
+CS301L,henryt
+CS301L,irenek
+CS401,jacka
+CS401,karen
+MATH301,leo
+MATH301,maria
