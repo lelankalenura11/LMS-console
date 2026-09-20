@@ -20,6 +20,7 @@
 #include <string>
 #include <memory>
 #include <csignal>
+#include <cctype>
 using namespace std;
 
 static void printMainMenu() {
@@ -372,7 +373,15 @@ static void lecturerMenu(LMS& lms, Lecturer* lecturer) {
                 string today;
                 cout << "Enter today's day (e.g., Mon, Tue, Wed): ";
                 getline(cin, today);
-                
+
+                // Normalize day input: first letter uppercase, rest lowercase
+                if (!today.empty()) {
+                    today[0] = toupper(today[0]);
+                    for (size_t i = 1; i < today.size(); i++) {
+                        today[i] = tolower(today[i]);
+                    }
+                }
+
                 cout << "\n=== Today's Sessions (" << today << ") ===\n";
                 auto courses = lms.courses.getAll();
                 bool hasSessions = false;
