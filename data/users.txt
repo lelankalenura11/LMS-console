@@ -12,6 +12,7 @@ STU,irenek,pass_s06,Irene Martinez,STU-6,4
 LECT,jack,lect_f5,Dr. Jack Brown,LECT-5
 STU,jacka,pass_s07,Jack Anderson,STU-7,1
 STU,karen,pass_s08,Karen Thomas,STU-8,3
+STU,lel,ll,lel,STU-24,1
 STU,leo,pass_s09,Leo Jackson,STU-9,2
 STU,maria,pass_s10,Maria White,STU-10,4
 STU,nathan,pass_s11,Nathan Harris,STU-11,1
