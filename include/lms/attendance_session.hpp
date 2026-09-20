@@ -17,5 +17,6 @@ public:
     const string& getSessionId() const;
     const string& getCourseId() const;
     AttendanceCapture* getCapture() const;
+    void setCapture(AttendanceCapture* newCapture);
 };
 

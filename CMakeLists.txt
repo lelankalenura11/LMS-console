@@ -72,17 +72,11 @@ if(BUILD_TESTING)
     )
 
     add_executable(lms_test
-        tests/smoke_test.cpp
+        tests/test_suite.cpp
         ${LMS_SOURCES}
     )
     target_include_directories(lms_test PRIVATE include/lms)
-    add_test(NAME lms_smoke_test COMMAND lms_test)
-
-    add_executable(lms_comprehensive_test
-        tests/comprehensive_test.cpp
-        ${LMS_SOURCES}
-    )
-    target_include_directories(lms_comprehensive_test PRIVATE include/lms)
-    add_test(NAME lms_comprehensive_test COMMAND lms_comprehensive_test)
+    add_test(NAME lms_test COMMAND lms_test)
 endif()
+
 

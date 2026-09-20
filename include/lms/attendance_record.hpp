@@ -19,6 +19,6 @@ public:
     const string& getStatus() const;
     const string& getCapturedBy() const;
     string toCSV() const;
-    static AttendanceRecord* fromCSV(const string& line, void* studentStore);
+    static AttendanceRecord* fromCSV(const string& line, void* studentStore = nullptr);
 };
 

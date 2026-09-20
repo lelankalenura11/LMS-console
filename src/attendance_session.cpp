@@ -21,4 +21,5 @@ bool AttendanceSession::getIsOpen() const { return isOpen; }
 const string& AttendanceSession::getSessionId() const { return sessionId; }
 const string& AttendanceSession::getCourseId() const { return courseId; }
 AttendanceCapture* AttendanceSession::getCapture() const { return capture; }
+void AttendanceSession::setCapture(AttendanceCapture* newCapture) { capture = newCapture; }
 

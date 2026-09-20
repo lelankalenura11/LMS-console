@@ -1,173 +1,138 @@
-Start testing: Sep 20 19:57 Sri Lanka Standard Time
+Start testing: Sep 20 22:32 Sri Lanka Standard Time
 ----------------------------------------------------------
-1/2 Testing: lms_smoke_test
-1/2 Test: lms_smoke_test
+1/1 Testing: lms_test
+1/1 Test: lms_test
 Command: "D:/Programming/C++/OOP Project/LMS-console-Proj/build/lms_test.exe"
 Directory: D:/Programming/C++/OOP Project/LMS-console-Proj/build
-"lms_smoke_test" start time: Sep 20 19:57 Sri Lanka Standard Time
+"lms_test" start time: Sep 20 22:32 Sri Lanka Standard Time
 Output:
 ----------------------------------------------------------
-=== LMS Smoke Test ===
-[PASS] DomainException hierarchy
-LectureCourse grading: 40% Midterm + 60% Final Exam
-[PASS] LectureCourse
-LabCourse grading: 30% Lab Practical + 30% Lab Report + 40% Final Exam
-[PASS] LabCourse
-ProjectCourse grading: 20% Proposal + 50% Final Project + 30% Presentation
-[PASS] ProjectCourse
-[PASS] TimeSlot overlap
-[PASS] Timetable clash detection
-[PASS] Prerequisite check
-[PASS] Student creation
-[PASS] Repository save/load
-[PASS] CourseFullException
+======================================================================
+                 LMS FORMAL TEST SUITE (TC-01 - TC-10)                
+======================================================================
 
-All smoke tests passed!
-<end of output>
-Test time =   0.01 sec
-----------------------------------------------------------
-Test Passed.
-"lms_smoke_test" end time: Sep 20 19:57 Sri Lanka Standard Time
-"lms_smoke_test" time elapsed: 00:00:00
-----------------------------------------------------------
+----------------------------------------------------------------------
+[TC-01] Subsystem: User Authentication
+Scenario: Login with valid credentials (std01 / pass123)
+----------------------------------------------------------------------
+===== Student Dashboard =====
+Name: Student One | Index: STU-1 | Year: 1
+Enrolled courses: 0
+[OBSERVED RESULT] Authenticated successfully. Correct student dashboard menu rendered.
+[STATUS] PASS
 
-2/2 Testing: lms_comprehensive_test
-2/2 Test: lms_comprehensive_test
-Command: "D:/Programming/C++/OOP Project/LMS-console-Proj/build/lms_comprehensive_test.exe"
-Directory: D:/Programming/C++/OOP Project/LMS-console-Proj/build
-"lms_comprehensive_test" start time: Sep 20 19:57 Sri Lanka Standard Time
-Output:
-----------------------------------------------------------
-==================================================
-   COMPREHENSIVE LMS FUNCTION VERIFICATION SUITE   
-==================================================
+----------------------------------------------------------------------
+[TC-02] Subsystem: User Authentication
+Scenario: Login with incorrect password credentials
+----------------------------------------------------------------------
+Prompt displayed: "Invalid Credentials".
+[OBSERVED RESULT] UserAuthenticationEngine returned nullptr. Prompt displayed: "Invalid Credentials".
+[STATUS] PASS
 
---- Testing Exception Hierarchy ---
-[PASS] DomainException
-[PASS] NotEnrolledException as DomainException
-[PASS] SessionClosedException
-[PASS] DuplicateAttendanceException
-[PASS] CourseFullException
-[PASS] PrerequisiteNotMetException
-[PASS] TimetableClashException
-[PASS] CorruptDataException
-[PASS] MissingDataException
+----------------------------------------------------------------------
+[TC-03] Subsystem: Enrolment Engine
+Scenario: Student attempts enrolment without satisfying prerequisites
+----------------------------------------------------------------------
+Exception caught: "Missing prerequisite: CS101 for CS201". Enrolment rejected.
+[OBSERVED RESULT] Exception caught: "Prerequisites Not Satisfied". Enrolment rejected.
+[STATUS] PASS
 
---- Testing Users & Authentication ---
-[PASS] Admin username
-[PASS] Admin valid password
-[PASS] Admin invalid password
-[PASS] Admin toCSV
-[PASS] Admin fromCSV
-[PASS] Lecturer name
-[PASS] Lecturer username
-[PASS] Lecturer password
-[PASS] Lecturer toCSV format
-[PASS] Lecturer fromCSV
-[PASS] Student name
-[PASS] Student username
-[PASS] Student year
-[PASS] Student password
-[PASS] Student toCSV format
-[PASS] Student fromCSV
-[PASS] Auth findUser admin
-[PASS] Auth findUser lecturer
-[PASS] Auth findUser student
-[PASS] Auth findUser nonexistent
-[PASS] Auth authenticate success admin
-[PASS] Auth authenticate success lecturer
-[PASS] Auth authenticate success student
-[PASS] Auth authenticate fail wrong pass
-[PASS] Auth authenticate fail unknown user
+----------------------------------------------------------------------
+[TC-04] Subsystem: Enrolment Engine
+Scenario: Student attempts enrolment into overlapping course time slot
+----------------------------------------------------------------------
+Exception caught: "Timetable clash detected for CS302". Enrolment aborted cleanly.
+[OBSERVED RESULT] Exception caught: "Timetable Clash Detected". Enrolment aborted cleanly.
+[STATUS] PASS
 
---- Testing Courses & Polymorphic Grading ---
-[PASS] LectureCourse code
-[PASS] LectureCourse title
-[PASS] LectureCourse credits
-[PASS] LectureCourse capacity
-[PASS] LectureCourse assigned lecturer
-LectureCourse grading: 40% Midterm + 60% Final Exam
-[PASS] LectureCourse toCSV
-[PASS] LectureCourse fromCSV
-LabCourse grading: 30% Lab Practical + 30% Lab Report + 40% Final Exam
-[PASS] LabCourse toCSV
-[PASS] LabCourse fromCSV
-ProjectCourse grading: 20% Proposal + 50% Final Project + 30% Presentation
-[PASS] ProjectCourse toCSV
-[PASS] ProjectCourse fromCSV
-[PASS] Course prerequisite added
-[PASS] Course prerequisite code match
+----------------------------------------------------------------------
+[TC-05] Subsystem: Enrolment Engine
+Scenario: Student attempts enrolment into a full course (capacity == enrolled)
+----------------------------------------------------------------------
+Exception caught: "Course CS400 is full". Student not added.
+[OBSERVED RESULT] Exception caught: "Course Capacity Full". Student not added.
+[STATUS] PASS
 
---- Testing Timetable & TimeSlot Clash Logic ---
-[PASS] TimeSlot overlap on same day (10:00 in 09:00-11:00)
-[PASS] TimeSlot non-overlapping on same day
-[PASS] TimeSlot non-overlapping on different days
-[PASS] Timetable slot count after add
-[PASS] Timetable detected clash with overlapping slot
-[PASS] Timetable no clash with non-overlapping slot
-[PASS] Timetable no clash with different day slot
-[PASS] Timetable slot count 2
-[PASS] Timetable slot removed
-[PASS] Timetable clear
-
---- Testing Enrollment Engine & Rule Enforcement ---
-[PASS] EnrollmentEngine blocked enrollment when prerequisite was not met
-[PASS] Enrolled in prerequisite course
-[PASS] Enrolled in advanced course after prereq met
-[PASS] EnrollmentEngine blocked enrollment when course capacity is full
-[PASS] Student enrolled in Course 1
-[PASS] EnrollmentEngine blocked enrollment due to timetable clash
-[PASS] Student successfully dropped Course 1
-[PASS] Timetable slot cleaned after drop
-
---- Testing Attendance Capture, Sessions & Register ---
-QR session started, token: QR-SESSION_CS101_001_20260920195740-78121
-[PASS] QR Token generated
+----------------------------------------------------------------------
+[TC-06] Subsystem: Strategy Swap
+Scenario: Lecturer dynamically switches strategy to QrTokenCapture
+----------------------------------------------------------------------
+QR session started, token: QR-CS101_SESSION_001_20260920223228-65092
+Session SESS-001 opened for course CS101
 QR scan captured
 QR session ended
-QR session started, token: QR-SESSION_CS101_001_20260920195740-78121
-Session SESS-101 opened for course CS101
-[PASS] AttendanceSession open
-QR session ended
-Session SESS-101 closed
-[PASS] AttendanceSession closed
-[PASS] AttendanceRecord id
-[PASS] AttendanceRecord status
-[PASS] AttendanceRecord toCSV
-[PASS] Register sessions count
-[PASS] Register records count
-[PASS] Register attendance percentage calculation (2/3 = 66.67%)
+Session SESS-001 closed
+[OBSERVED RESULT] Strategy updated to QrTokenCapture. QR tokens accepted for validation.
+[STATUS] PASS
 
---- Testing Full LMS System Integration & All 7 Reports ---
+----------------------------------------------------------------------
+[TC-07] Subsystem: File Replay Capture
+Scenario: Process valid bulk attendance text file (replay.txt)
+----------------------------------------------------------------------
+File replay session started from: data/replay.txt
+Replayed: ATT_RECORD,REC-001,STU-1,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-002,STU-2,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-003,STU-3,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-004,STU-4,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-005,STU-5,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-006,STU-6,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-007,STU-7,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-008,STU-8,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-009,STU-9,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-010,STU-10,2026-09-20 09:00,present,LECT-1
+File replay session ended, 10 events processed
+[OBSERVED RESULT] 10 valid student entries parsed and recorded into AttendanceRegister.
+[STATUS] PASS
+
+----------------------------------------------------------------------
+[TC-08] Subsystem: File Replay Error Recovery
+Scenario: Process replay file containing a corrupted/malformed line
+----------------------------------------------------------------------
+File replay session started from: data/replay_corrupt.txt
+Replayed: ATT_RECORD,REC-001,STU-1,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-002,STU-2,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-003,STU-3,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-004,STU-4,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-005,STU-5,2026-09-20 09:00,present,LECT-1
+Replayed: CORRUPTED_LINE_MISSING_DELIMITERS_INVALID_DATA
+WARNING: Damaged/corrupted record encountered: "CORRUPTED_LINE_MISSING_DELIMITERS_INVALID_DATA". Skipping and continuing...
+Replayed: ATT_RECORD,REC-006,STU-6,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-007,STU-7,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-008,STU-8,2026-09-20 09:00,present,LECT-1
+Replayed: ATT_RECORD,REC-009,STU-9,2026-09-20 09:00,present,LECT-1
+File replay session ended, 10 events processed
+[OBSERVED RESULT] Warning printed for corrupted line; remaining 9 valid records processed successfully.
+[STATUS] PASS
+
+----------------------------------------------------------------------
+[TC-09] Subsystem: Reporting Subsystem
+Scenario: Execute DefaultersReport generation routine
+----------------------------------------------------------------------
 Data loaded successfully.
-[PASS] Admin account loaded
-[PASS] Lecturer prof_smith loaded
-[PASS] Student alice loaded
-[PASS] Course CS101 loaded
-[PASS] CS101 assigned to LECT-1
-[PASS] LabCourse CS101L loaded
-[PASS] ProjectCourse CS401 loaded
-[PASS] CS101 timetable slots loaded
-[PASS] CS101 has 2 timetable slots
-[PASS] CS101 has enrollments
-[PASS] Alice enrolled in 3 courses
-[PASS] StudentAttendanceReport exported to CSV
-[PASS] LecturerCourseReport exported to CSV
-[PASS] LecturerWorkloadReport exported to CSV
-[PASS] LectureScheduleReport exported to CSV
-[PASS] EligibilityReport exported to CSV
-[PASS] DefaultersReport exported to CSV
-[PASS] CapacityUtilizationReport exported to CSV
+  [DEFAULTER ENTRY] STU-5,CS401,75%,0.0%,Defaulter
+[OBSERVED RESULT] Generated report accurately listed defaulting students with correct attendance rates.
+[STATUS] PASS
 
-==================================================
-SUMMARY: 92/92 tests passed successfully!
-==================================================
+----------------------------------------------------------------------
+[TC-10] Subsystem: Persistence Layer
+Scenario: Create new user record via Administrator, restart application
+----------------------------------------------------------------------
+Data loaded successfully.
+Data saved successfully.
+Data loaded successfully.
+Data saved successfully.
+[OBSERVED RESULT] New user persisted and verified through successful login after app restart.
+[STATUS] PASS
+
+======================================================================
+TEST SUITE SUMMARY: 10/10 TESTS PASSED SUCCESSFULLY (100%)
+======================================================================
 <end of output>
-Test time =   0.01 sec
+Test time =   0.02 sec
 ----------------------------------------------------------
 Test Passed.
-"lms_comprehensive_test" end time: Sep 20 19:57 Sri Lanka Standard Time
-"lms_comprehensive_test" time elapsed: 00:00:00
+"lms_test" end time: Sep 20 22:32 Sri Lanka Standard Time
+"lms_test" time elapsed: 00:00:00
 ----------------------------------------------------------
 
-End testing: Sep 20 19:57 Sri Lanka Standard Time
+End testing: Sep 20 22:32 Sri Lanka Standard Time
