@@ -1,0 +1,513 @@
+@startuml LMS System Diagram
+title Learning Management System - Class Diagram
+
+' Define colors for different components
+skinparam class {
+  BackgroundColor<<Repository>> LightGreen
+  BackgroundColor<<User>> LightBlue
+  BackgroundColor<<Course>> LightYellow
+  BackgroundColor<<Report>> LightPink
+  BackgroundColor<<Engine>> LightOrange
+  BackgroundColor<<Capture>> LightGray
+  BackgroundColor<<Exception>> LightCoral
+}
+
+' ===========================
+' USER HIERARCHY
+' ===========================
+abstract class User <<User>> {
+  - username: string
+  - password: string
+  + User(username: string, password: string)
+  + checkPassword(attempt: string): bool
+  + getUsername(): string
+  + getPassword(): string
+  + getKey(): string
+  + toCSV(): string
+  + fromCSV(line: string): User
+  + showDashboard(): void (pure virtual)
+  + destructor
+}
+
+class Student <<User>> {
+  - name: string
+  - index: string
+  - year: int
+  - timetable: Timetable
+  - enrolledCourses: List<Course>
+  - studentCounter: static int
+  + Student(name: string, username: string, password: string, year: int)
+  + showDashboard(): void
+  + enrol(course: Course): void
+  + drop(course: Course): void
+  + viewTimetable(): void
+  + getName(): string
+  + getIndex(): string
+  + getYear(): int
+  + getEnrolledCourses(): List<Course>
+  + getTimetable(): Timetable
+  + getKey(): string (override)
+  + toCSV(): string (override)
+  + fromCSV(line: string): Student
+  + destructor
+}
+
+class Lecturer <<User>> {
+  - name: string
+  - lecturerId: string
+  - taughtCourses: List<Course>
+  - lecturerCounter: static int
+  + Lecturer(name: string, username: string, password: string)
+  + showDashboard(): void
+  + viewEnrolmentList(course: Course): void
+  + openAttendanceSession(slot: TimeSlot): void
+  + getName(): string
+  + getLecturerId(): string
+  + getKey(): string (override)
+  + toCSV(): string (override)
+  + fromCSV(line: string): Lecturer
+  + destructor
+}
+
+class Administrator <<User>> {
+  + Administrator(username: string, password: string)
+  + showDashboard(): void
+  + manageUsers(lms: LMS): void
+  + manageCourses(lms: LMS): void
+  + generateReports(lms: LMS): void
+  + getKey(): string (override)
+  + toCSV(): string (override)
+  + fromCSV(line: string): Administrator
+  + destructor
+}
+
+' ===========================
+' COURSE HIERARCHY
+' ===========================
+abstract class Course <<Course>> {
+  - code: string
+  - title: string
+  - credits: int
+  - capacity: int
+  - assigned_lecturer: string
+  - prerequisites: List<Course>
+  - timetable: Timetable
+  - enrolledStudents: List<string>
+  + Course(code: string, title: string, credits: int, capacity: int)
+  + calculateGrading(): void (pure virtual)
+  + getCode(): string
+  + getCredits(): int
+  + getCapacity(): int
+  + getKey(): string
+  + toCSV(): string
+  + fromCSV(line: string): Course
+  + destructor
+  + addPrerequisite(course: Course): void
+  + getPrerequisites(): List<Course>
+  + getTitle(): string
+  + getAssignedLecturer(): string
+  + setAssignedLecturer(id: string): void
+  + getTimetable(): Timetable
+  + enrollStudent(studentIndex: string): void
+  + dropStudent(studentIndex: string): void
+  + getEnrolledStudents(): List<string>
+  + getCurrentEnrollment(): int
+}
+
+class LectureCourse <<Course>> {
+  + LectureCourse(code: string, title: string, credits: int, capacity: int)
+  + calculateGrading(): void
+  + toCSV(): string (override)
+  + fromCSV(line: string): LectureCourse
+}
+
+class LabCourse <<Course>> {
+  + LabCourse(code: string, title: string, credits: int, capacity: int)
+  + calculateGrading(): void
+  + toCSV(): string (override)
+  + fromCSV(line: string): LabCourse
+}
+
+class ProjectCourse <<Course>> {
+  + ProjectCourse(code: string, title: string, credits: int, capacity: int)
+  + calculateGrading(): void
+  + toCSV(): string (override)
+  + fromCSV(line: string): ProjectCourse
+}
+
+' ===========================
+' REPOSITORY PATTERN
+' ===========================
+class Repository <<Repository>> {
+  - filename: string
+  - items: Map<string, Object>
+  - factory: FunctionPointer
+  + Repository(filename: string, factory: FunctionPointer)
+  + save(item: Object): void
+  + load(): List<Object>
+  + find(key: string): Object
+  + getAll(): List<Object>
+  + contains(key: string): boolean
+  + remove(key: string): void
+  + size(): int
+  + flushToFile(): void
+  + destructor
+}
+
+' ===========================
+' AUTHENTICATION
+' ===========================
+class UserAuthenticationEngine <<Engine>> {
+  - userStore: Map<string, User>
+  + registerUser(user: User): void
+  + authenticate(username: string, password: string): User
+  + findUser(username: string): User
+}
+
+' ===========================
+' TIMETABLE COMPONENTS
+' ===========================
+class TimeSlot {
+  - day: string
+  - startTime: string
+  - endTime: string
+  - location: string
+  + TimeSlot(day: string, startTime: string, endTime: string, location: string)
+  + equals(other: TimeSlot): boolean
+  + getDay(): string
+  + getStartTime(): string
+  + getEndTime(): string
+  + getLocation(): string
+}
+
+class Timetable {
+  - slots: List<TimeSlot>
+  + addSlot(slot: TimeSlot): void
+  + editSlot(slot: TimeSlot): void
+  + hasClash(slot: TimeSlot): boolean
+  + display(): void
+  + getSlots(): List<TimeSlot>
+  + removeSlot(slot: TimeSlot): void
+  + clear(): void
+}
+
+' ===========================
+' ATTENDANCE SYSTEM
+' ===========================
+abstract class AttendanceCapture <<Capture>> {
+  + beginSession(): void (pure virtual)
+  + captureNext(): void (pure virtual)
+  + endSession(): void (pure virtual)
+  + destructor
+}
+
+class QRTokenCapture <<Capture>> {
+  - token: string
+  - sessionId: string
+  + generateToken(): string
+  + validateToken(): void
+  + beginSession(): void (override)
+  + captureNext(): void (override)
+  + endSession(): void (override)
+  + setSessionId(id: string): void
+  + getToken(): string
+}
+
+class FileReplayCapture <<Capture>> {
+  - filename: string
+  - file: FileReader
+  - pendingEvents: List<string>
+  - currentIndex: int
+  + FileReplayCapture(filename: string)
+  + beginSession(): void (override)
+  + captureNext(): void (override)
+  + endSession(): void (override)
+}
+
+class AttendanceSession {
+  - sessionId: string
+  - courseId: string
+  - isOpen: boolean
+  - duration: int
+  - capture: AttendanceCapture
+  + AttendanceSession(sessionId: string, courseId: string, capture: AttendanceCapture, duration: int = 60)
+  + open(): void
+  + close(): void
+  + getIsOpen(): boolean
+  + getSessionId(): string
+  + getCourseId(): string
+  + getCapture(): AttendanceCapture
+}
+
+class AttendanceRecord {
+  - recordId: string
+  - studentId: Student
+  - timestamp: string
+  - status: string
+  - capturedBy: string
+  + AttendanceRecord(recordId: string, studentId: Student, timestamp: string, status: string, capturedBy: string)
+  + getRecordId(): string
+  + getStudent(): Student
+  + getTimestamp(): string
+  + getStatus(): string
+  + getCapturedBy(): string
+  + toCSV(): string
+  + fromCSV(line: string): AttendanceRecord
+}
+
+class CorrectionEntry {
+  - correctionId: string
+  - originalId: string
+  + CorrectionEntry(correctionId: string, originalId: string)
+  + getCorrectionId(): string
+  + getOriginalId(): string
+  + toCSV(): string
+  + fromCSV(line: string): CorrectionEntry
+}
+
+class AttendanceRegister {
+  - sessions: List<AttendanceSession>
+  - records: List<AttendanceRecord>
+  - corrections: List<CorrectionEntry>
+  + addSession(session: AttendanceSession): void
+  + addRecord(record: AttendanceRecord): void
+  + addCorrection(entry: CorrectionEntry): void
+  + calculatePercentage(): float
+  + generateReport(): void
+  + getSessions(): List<AttendanceSession>
+  + getRecords(): List<AttendanceRecord>
+}
+
+' ===========================
+' ENGINE COMPONENTS
+' ===========================
+class EnrollmentEngine <<Engine>> {
+  + enrolStudent(student: Student, course: Course): void
+  + dropStudent(student: Student, course: Course): void
+}
+
+' ===========================
+' EXCEPTION HIERARCHY
+' ===========================
+abstract class DomainException <<Exception>> {
+  - message: string
+  + DomainException(msg: string)
+  + what(): string
+}
+
+class NotEnrolledException <<Exception>> { }
+class SessionClosedException <<Exception>> { }
+class DuplicateAttendanceException <<Exception>> { }
+class CourseFullException <<Exception>> { }
+class PrerequisiteNotMetException <<Exception>> { }
+class TimetableClashException <<Exception>> { }
+class CorruptDataException <<Exception>> { }
+class MissingDataException <<Exception>> { }
+
+' ===========================
+' REPORT SYSTEM
+' ===========================
+abstract class Report <<Report>> {
+  + generate(lms: LMS): void (pure virtual)
+  + exportCSV(path: string): void (pure virtual)
+  + title(): string (pure virtual)
+  + destructor
+}
+
+class StudentAttendanceReport <<Report>> {
+  - studentId: string
+  - courseSummaries: List<CourseSummary>
+  + StudentAttendanceReport(studentId: string)
+  + generate(lms: LMS): void (override)
+  + exportCSV(path: string): void (override)
+  + title(): string (override)
+  + displayFor(student: Student): void
+}
+
+class LecturerCourseReport <<Report>> {
+  - rows: List<Row>
+  + generate(lms: LMS): void (override)
+  + exportCSV(path: string): void (override)
+  + title(): string (override)
+}
+
+class LecturerWorkloadReport <<Report>> {
+  - rows: List<Row>
+  + generate(lms: LMS): void (override)
+  + exportCSV(path: string): void (override)
+  + title(): string (override)
+}
+
+class LectureScheduleReport <<Report>> {
+  - period: Period
+  - entries: List<Entry>
+  - today: Timestamp
+  + LectureScheduleReport(period: Period = Period.WEEKLY)
+  + generate(lms: LMS): void (override)
+  + exportCSV(path: string): void (override)
+  + title(): string (override)
+}
+
+class EligibilityReport <<Report>> {
+  - rows: List<Row>
+  - attendanceThreshold: double = 75.0
+  + generate(lms: LMS): void (override)
+  + exportCSV(path: string): void (override)
+  + title(): string (override)
+}
+
+class DefaultersReport <<Report>> {
+  - rows: List<Row>
+  - threshold: double = 75.0
+  + generate(lms: LMS): void (override)
+  + exportCSV(path: string): void (override)
+  + title(): string (override)
+}
+
+class CapacityUtilizationReport <<Report>> {
+  - rows: List<Row>
+  + generate(lms: LMS): void (override)
+  + exportCSV(path: string): void (override)
+  + title(): string (override)
+}
+
+' Supporting structs for reports
+class Row {
+  - cells: List<string>
+  + Row()
+  + Row(cells: List<string>)
+}
+
+class CourseSummary {
+  - code: string
+  - title: string
+  - enrolled: int
+  - capacity: int
+}
+
+class Entry {
+  - day: string
+  - startTime: string
+  - endTime: string
+  - location: string
+  - courseCode: string
+}
+
+enum Period {
+  DAILY
+  WEEKLY
+  MONTHLY
+}
+
+' ===========================
+' MAIN SYSTEM FACADE
+' ===========================
+class LMS <<Facade>> {
+  - users: Repository
+  - courses: Repository
+  - authEngine: UserAuthenticationEngine
+  + LMS()
+  + ~LMS()
+  + loadData(): void
+  + saveData(): void
+}
+
+' ===========================
+' MAIN ENTRY POINT
+' ===========================
+class Main {
+  + main(): int
+}
+
+' ===========================
+' RELATIONSHIPS
+' ===========================
+' Inheritance
+User <|-- Student
+User <|-- Lecturer
+User <|-- Administrator
+Course <|-- LectureCourse
+Course <|-- LabCourse
+Course <|-- ProjectCourse
+AttendanceCapture <|-- QRTokenCapture
+AttendanceCapture <|-- FileReplayCapture
+DomainException <|-- NotEnrolledException
+DomainException <|-- SessionClosedException
+DomainException <|-- DuplicateAttendanceException
+DomainException <|-- CourseFullException
+DomainException <|-- PrerequisiteNotMetException
+DomainException <|-- TimetableClashException
+DomainException <|-- CorruptDataException
+DomainException <|-- MissingDataException
+Report <|-- StudentAttendanceReport
+Report <|-- LecturerCourseReport
+Report <|-- LecturerWorkloadReport
+Report <|-- LectureScheduleReport
+Report <|-- EligibilityReport
+Report <|-- DefaultersReport
+Report <|-- CapacityUtilizationReport
+
+' Composition/Association
+Student "1" *-- "1" Timetable : owns >
+Course "1" *-- "1" Timetable : owns >
+Student "1" ..> "0..*" Course : enrolls in >
+Course "1" ..> "0..*" Student : has enrolled >
+Lecturer "1" ..> "0..*" Course : teaches >
+Course "1" ..> "0..*" Lecturer : taught by >
+Course "1" ..> "0..*" Course : prerequisite >
+Course "1" *-- "0..*" TimeSlot : has >
+TimeSlot "0..*" ..> "1" Timetable : belongs to >
+
+Repository "1" ..> "0..*" User : manages >
+Repository "1" ..> "0..*" Course : manages >
+UserAuthenticationEngine "1" ..> "0..*" User : tracks >
+LMS "1" -- "1" Repository : contains >
+LMS "1" -- "1" Repository : contains >
+LMS "1" -- "1" UserAuthenticationEngine : contains >
+
+EnrollmentEngine ..> Student : uses >
+EnrollmentEngine ..> Course : uses >
+EnrollmentEngine ..> DomainException : throws >
+
+AttendanceSession "1" -- "1" AttendanceCapture : uses >
+AttendanceSession "1" -- "1" Course : for course >
+AttendanceRegister "1" *-- "0..*" AttendanceSession : contains >
+AttendanceRegister "1" *-- "0..*" AttendanceRecord : contains >
+AttendanceRegister "1" *-- "0..*" CorrectionEntry : contains >
+AttendanceRecord "1" -- "1" Student : for student >
+AttendanceRecord "1" -- "1" string : has recordId >
+CorrectionEntry "1" -- "1" string : has correctionId >
+CorrectionEntry "1" -- "1" string : has originalId >
+
+LMS ..> EnrollmentEngine : uses >
+LMS ..> Report : uses >
+
+Main "1" -- "1" LMS : uses >
+Main "1" -- "1" Student : uses (for menus) >
+Main "1" -- "1" Lecturer : uses (for menus) >
+Main "1" -- "1" Administrator : uses (for menus) >
+
+' ===========================
+' NOTES
+' ===========================
+note right of UserAuthenticationEngine
+  In-memory map for authentication
+  Does NOT own User objects
+end note
+
+note left of Repository
+  Template class for file-backed CRUD
+  Owns all objects
+end note
+
+note top of LMS
+  Facade pattern - simplifies interface
+  Loads/saves data automatically
+end note
+
+note bottom of EnrollmentEngine
+  Static methods for enrollment logic
+  Checks: duplicate, capacity, prerequisites, timetable clash
+end note
+
+@enduml

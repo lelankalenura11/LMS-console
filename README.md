@@ -6,14 +6,14 @@ lecturer attendance sessions, administrator reporting, and CSV-backed persistenc
 ## Project Structure
 
 ```
-lms/
+LMS-console/
 ├── include/lms/          # Header files (public API)
 ├── src/                  # Implementation files (.cpp)
-├── data/                 # Runtime data files (users, courses)
+├── data/                 # Runtime data files (users, courses, reports)
 ├── tests/                # Test files
 ├── build/                # Build output (lms.exe, .o files)
 ├── CMakeLists.txt        # Build configuration
-├── ARCHITECTURE.md       # Architecture documentation
+├── LMS-System.puml       # System design (UML diagrams)
 └── README.md
 ```
 
@@ -22,7 +22,6 @@ lms/
 ### CMake (recommended)
 
 ```bash
-cd lms
 mkdir build && cd build
 cmake ..
 cmake --build .
@@ -31,13 +30,12 @@ cmake --build .
 ### g++ directly
 
 ```bash
-g++ -std=c++17 -Wall -Wextra -I include/lms src/*.cpp -o ../lms-bin
+g++ -std=c++17 -Wall -Wextra -I include/lms src/*.cpp -o lms.exe
 ```
 
 ### Build and run tests
 
 ```bash
-cd lms
 mkdir build && cd build
 cmake .. -DBUILD_TESTING=ON
 cmake --build .
@@ -135,15 +133,15 @@ All reports are generated and exported to `data/<Report Title>.csv`:
 
 ## Tests
 
-The project includes a smoke test (`tests/smoke_test.cpp`) that validates the
+The project includes a comprehensive test suite (`tests/test_suite.cpp`) that validates the
 exception hierarchy, course creation/grading, timetable clash detection,
-prerequisite handling, student creation, repository persistence, and enrollment
-capacity checks.
+prerequisite handling, student creation, repository persistence, attendance
+corrections, and all report generation features.
 
 Run the tests:
 
 ```bash
-cd lms/build
+cd build
 ctest
 ```
 
@@ -161,8 +159,8 @@ ctest
   pattern for polymorphic loading of Users (Student/Lecturer/Administrator)
   and Courses (LectureCourse/LabCourse/ProjectCourse)
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for detailed class, data-flow, and CSV
-format documentation.
+See [LMS-System.puml](LMS-System.puml) for the UML class diagram and system design
+documentation.
 
 ## Data Files
 
