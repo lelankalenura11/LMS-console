@@ -1,3 +1,0 @@
-"C:\Program Files\CMake\bin\cmake.exe" -E rm -f CMakeFiles\lms.dir/objects.a
-C:\ProgramData\mingw64\mingw64\bin\ar.exe qc CMakeFiles\lms.dir/objects.a @CMakeFiles\lms.dir\objects1.rsp
-C:\ProgramData\mingw64\mingw64\bin\c++.exe  -Wall -Wextra -Werror -Wl,--whole-archive CMakeFiles\lms.dir/objects.a -Wl,--no-whole-archive -o lms.exe -Wl,--out-implib,liblms.dll.a -Wl,--major-image-version,0,--minor-image-version,0 @CMakeFiles\lms.dir\linkLibs.rsp

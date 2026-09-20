@@ -1,5 +1,6 @@
-COURSE,LECT,CS301,Data Structures,3,50,LECT-1
-COURSE,LECT,CS302,Algorithms,3,45,LECT-2
-COURSE,LAB,CS301L,Data Structures Lab,1,25,LECT-3
-COURSE,PROJ,CS401,Web Development Project,4,15,LECT-4
-COURSE,LECT,MATH301,Differential Equations,3,35,LECT-5
+COURSE,LECT,CS101,Introduction to Computer Science,3,40,LECT-1
+COURSE,LAB,CS101L,Computer Science Lab,1,30,LECT-2
+COURSE,LECT,CS201,Data Structures and Algorithms,4,35,LECT-1
+COURSE,LECT,CS301,Database Management Systems,3,30,LECT-3
+COURSE,PROJ,CS401,Software Engineering Capstone,4,20,LECT-4
+COURSE,LECT,MATH101,Calculus and Linear Algebra,3,50,LECT-5
