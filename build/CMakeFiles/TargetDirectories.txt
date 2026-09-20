@@ -1,5 +1,6 @@
-C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/build/CMakeFiles/lms.dir
-C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/build/CMakeFiles/lms_test.dir
-C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/build/CMakeFiles/test.dir
-C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/build/CMakeFiles/edit_cache.dir
-C:/Users/ADmin/Documents/University/Lectures/3rd sem/Object oriented programming/Assignments/Project 2/My implement/LMS-console/build/CMakeFiles/rebuild_cache.dir
+D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/lms.dir
+D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/lms_test.dir
+D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/lms_comprehensive_test.dir
+D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/test.dir
+D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/edit_cache.dir
+D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/rebuild_cache.dir

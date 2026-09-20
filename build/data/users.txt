@@ -1,4 +1,17 @@
+ADMIN,admin,admin123
 ADMIN,aeonix,pass123
+<<<<<<< HEAD
+LECT,prof_smith,smith123,Dr. John Smith,LECT-1
+LECT,dr_grace,grace123,Dr. Grace Lee,LECT-2
+LECT,dr_henry,henry123,Dr. Henry Chen,LECT-3
+LECT,dr_irene,irene123,Dr. Irene Adams,LECT-4
+LECT,dr_jack,jack123,Dr. Jack Brown,LECT-5
+STU,alice,alice123,Alice Johnson,STU-1,1
+STU,bob,bob123,Bob Williams,STU-2,2
+STU,charlie,charlie123,Charlie Brown,STU-3,2
+STU,david,david123,David Lee,STU-4,3
+STU,emma,emma123,Emma Wilson,STU-5,4
+=======
 STU,david,pass_s01,David Lee,STU-1,1
 STU,emma,pass_s02,Emma Wilson,STU-2,2
 LECT,frank,lect_f1,Dr. Frank Miller,LECT-1
@@ -29,3 +42,4 @@ STU,tina,pass_s17,Tina Walker,STU-17,2
 STU,uma,pass_s18,Uma Hall,STU-18,4
 STU,victor,pass_s19,Victor Young,STU-19,1
 STU,wendy,pass_s20,Wendy King,STU-20,3
+>>>>>>> aaff3b5df27d00386957dd1052f625f527078202

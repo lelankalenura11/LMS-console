@@ -1,0 +1,173 @@
+Start testing: Sep 20 19:57 Sri Lanka Standard Time
+----------------------------------------------------------
+1/2 Testing: lms_smoke_test
+1/2 Test: lms_smoke_test
+Command: "D:/Programming/C++/OOP Project/LMS-console-Proj/build/lms_test.exe"
+Directory: D:/Programming/C++/OOP Project/LMS-console-Proj/build
+"lms_smoke_test" start time: Sep 20 19:57 Sri Lanka Standard Time
+Output:
+----------------------------------------------------------
+=== LMS Smoke Test ===
+[PASS] DomainException hierarchy
+LectureCourse grading: 40% Midterm + 60% Final Exam
+[PASS] LectureCourse
+LabCourse grading: 30% Lab Practical + 30% Lab Report + 40% Final Exam
+[PASS] LabCourse
+ProjectCourse grading: 20% Proposal + 50% Final Project + 30% Presentation
+[PASS] ProjectCourse
+[PASS] TimeSlot overlap
+[PASS] Timetable clash detection
+[PASS] Prerequisite check
+[PASS] Student creation
+[PASS] Repository save/load
+[PASS] CourseFullException
+
+All smoke tests passed!
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lms_smoke_test" end time: Sep 20 19:57 Sri Lanka Standard Time
+"lms_smoke_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/2 Testing: lms_comprehensive_test
+2/2 Test: lms_comprehensive_test
+Command: "D:/Programming/C++/OOP Project/LMS-console-Proj/build/lms_comprehensive_test.exe"
+Directory: D:/Programming/C++/OOP Project/LMS-console-Proj/build
+"lms_comprehensive_test" start time: Sep 20 19:57 Sri Lanka Standard Time
+Output:
+----------------------------------------------------------
+==================================================
+   COMPREHENSIVE LMS FUNCTION VERIFICATION SUITE   
+==================================================
+
+--- Testing Exception Hierarchy ---
+[PASS] DomainException
+[PASS] NotEnrolledException as DomainException
+[PASS] SessionClosedException
+[PASS] DuplicateAttendanceException
+[PASS] CourseFullException
+[PASS] PrerequisiteNotMetException
+[PASS] TimetableClashException
+[PASS] CorruptDataException
+[PASS] MissingDataException
+
+--- Testing Users & Authentication ---
+[PASS] Admin username
+[PASS] Admin valid password
+[PASS] Admin invalid password
+[PASS] Admin toCSV
+[PASS] Admin fromCSV
+[PASS] Lecturer name
+[PASS] Lecturer username
+[PASS] Lecturer password
+[PASS] Lecturer toCSV format
+[PASS] Lecturer fromCSV
+[PASS] Student name
+[PASS] Student username
+[PASS] Student year
+[PASS] Student password
+[PASS] Student toCSV format
+[PASS] Student fromCSV
+[PASS] Auth findUser admin
+[PASS] Auth findUser lecturer
+[PASS] Auth findUser student
+[PASS] Auth findUser nonexistent
+[PASS] Auth authenticate success admin
+[PASS] Auth authenticate success lecturer
+[PASS] Auth authenticate success student
+[PASS] Auth authenticate fail wrong pass
+[PASS] Auth authenticate fail unknown user
+
+--- Testing Courses & Polymorphic Grading ---
+[PASS] LectureCourse code
+[PASS] LectureCourse title
+[PASS] LectureCourse credits
+[PASS] LectureCourse capacity
+[PASS] LectureCourse assigned lecturer
+LectureCourse grading: 40% Midterm + 60% Final Exam
+[PASS] LectureCourse toCSV
+[PASS] LectureCourse fromCSV
+LabCourse grading: 30% Lab Practical + 30% Lab Report + 40% Final Exam
+[PASS] LabCourse toCSV
+[PASS] LabCourse fromCSV
+ProjectCourse grading: 20% Proposal + 50% Final Project + 30% Presentation
+[PASS] ProjectCourse toCSV
+[PASS] ProjectCourse fromCSV
+[PASS] Course prerequisite added
+[PASS] Course prerequisite code match
+
+--- Testing Timetable & TimeSlot Clash Logic ---
+[PASS] TimeSlot overlap on same day (10:00 in 09:00-11:00)
+[PASS] TimeSlot non-overlapping on same day
+[PASS] TimeSlot non-overlapping on different days
+[PASS] Timetable slot count after add
+[PASS] Timetable detected clash with overlapping slot
+[PASS] Timetable no clash with non-overlapping slot
+[PASS] Timetable no clash with different day slot
+[PASS] Timetable slot count 2
+[PASS] Timetable slot removed
+[PASS] Timetable clear
+
+--- Testing Enrollment Engine & Rule Enforcement ---
+[PASS] EnrollmentEngine blocked enrollment when prerequisite was not met
+[PASS] Enrolled in prerequisite course
+[PASS] Enrolled in advanced course after prereq met
+[PASS] EnrollmentEngine blocked enrollment when course capacity is full
+[PASS] Student enrolled in Course 1
+[PASS] EnrollmentEngine blocked enrollment due to timetable clash
+[PASS] Student successfully dropped Course 1
+[PASS] Timetable slot cleaned after drop
+
+--- Testing Attendance Capture, Sessions & Register ---
+QR session started, token: QR-SESSION_CS101_001_20260920195740-78121
+[PASS] QR Token generated
+QR scan captured
+QR session ended
+QR session started, token: QR-SESSION_CS101_001_20260920195740-78121
+Session SESS-101 opened for course CS101
+[PASS] AttendanceSession open
+QR session ended
+Session SESS-101 closed
+[PASS] AttendanceSession closed
+[PASS] AttendanceRecord id
+[PASS] AttendanceRecord status
+[PASS] AttendanceRecord toCSV
+[PASS] Register sessions count
+[PASS] Register records count
+[PASS] Register attendance percentage calculation (2/3 = 66.67%)
+
+--- Testing Full LMS System Integration & All 7 Reports ---
+Data loaded successfully.
+[PASS] Admin account loaded
+[PASS] Lecturer prof_smith loaded
+[PASS] Student alice loaded
+[PASS] Course CS101 loaded
+[PASS] CS101 assigned to LECT-1
+[PASS] LabCourse CS101L loaded
+[PASS] ProjectCourse CS401 loaded
+[PASS] CS101 timetable slots loaded
+[PASS] CS101 has 2 timetable slots
+[PASS] CS101 has enrollments
+[PASS] Alice enrolled in 3 courses
+[PASS] StudentAttendanceReport exported to CSV
+[PASS] LecturerCourseReport exported to CSV
+[PASS] LecturerWorkloadReport exported to CSV
+[PASS] LectureScheduleReport exported to CSV
+[PASS] EligibilityReport exported to CSV
+[PASS] DefaultersReport exported to CSV
+[PASS] CapacityUtilizationReport exported to CSV
+
+==================================================
+SUMMARY: 92/92 tests passed successfully!
+==================================================
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"lms_comprehensive_test" end time: Sep 20 19:57 Sri Lanka Standard Time
+"lms_comprehensive_test" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Sep 20 19:57 Sri Lanka Standard Time
