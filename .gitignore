@@ -1,0 +1,12 @@
+# Build output
+build/
+*.exe
+*.o
+*.obj
+*.out
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

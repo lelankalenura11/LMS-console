@@ -1,4 +1,0 @@
-lms_smoke_test 2 0.0055143
-lms_comprehensive_test 2 0.00721785
-lms_test 3 0.0065654
----

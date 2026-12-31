@@ -1,5 +1,0 @@
-D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/lms.dir
-D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/lms_test.dir
-D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/test.dir
-D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/edit_cache.dir
-D:/Programming/C++/OOP Project/LMS-console-Proj/build/CMakeFiles/rebuild_cache.dir
